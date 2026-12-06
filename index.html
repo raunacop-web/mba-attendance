@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBA attendance</title>
+<style>
+:root{--bg:#f5f5f2;--card:#fff;--tx:#1d1d1b;--mu:#6a6a64;--bd:#dddbd3;--ac:#1b4f72;--on:#fff;--ok:#2e6b1f;--bad:#a32d2d}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ededea;--mu:#9b9b94;--bd:#3a3a37;--ac:#8fbfe0;--on:#10202b;--ok:#97c459;--bad:#f09595}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+h1{font-size:21px;margin:4px 0 10px}h2{font-size:16px;margin:0 0 8px}
+input,textarea{font:inherit;color:inherit;width:100%;padding:9px;margin:4px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+button{font:inherit;color:inherit;padding:8px 12px;margin:4px 4px 4px 0;border:1px solid var(--bd);border-radius:8px;background:var(--card);cursor:pointer}
+button.p{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+.m{color:var(--mu);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin-top:4px}.bar i{display:block;height:6px;border-radius:3px;background:var(--ok)}
+</style></head><body><main id="a"></main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,deleteUser,sendPasswordResetEmail,verifyBeforeUpdateEmail}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,writeBatch,serverTimestamp,Timestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCsqgzLUX7qL1_mYbK2tLPSC8J_HZFS5Ro",authDomain:"mba-attendance-abe5e.firebaseapp.com",projectId:"mba-attendance-abe5e",storageBucket:"mba-attendance-abe5e.firebasestorage.app",messagingSenderId:"729089577505",appId:"1:729089577505:web:bcb1be38c7b86a25b4c960"});
+const auth=getAuth(app),db=getFirestore(app),A=document.getElementById("a");
+const norm=s=>s.trim().toLowerCase().replace(/[^a-z0-9]/g,""),synth=s=>norm(s)+"@mba.example.com";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val=i=>document.getElementById(i).value,say=t=>{document.getElementById("msg").textContent=t};
+const fmt=t=>new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const pct=(a,n)=>n?Math.round(100*a/n):0;
+const gen=()=>{const al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";return[...crypto.getRandomValues(new Uint8Array(10))].map(x=>al[x%32]).join("")};
+let joining=false;
+
+function loginView(m=""){A.innerHTML=`<h1>MBA attendance</h1>
+<div class=c><h2>Log in</h2><input id=u placeholder="Roll number or email" autocapitalize=off><input id=p type=password placeholder="Password">
+<button class=p onclick="login()">Log in</button><button onclick="forgot()">Forgot password</button></div>
+<div class=c><h2>First time? Join with your code</h2><input id=jr placeholder="Roll number"><input id=jc placeholder="Secret code" autocapitalize=characters><input id=jp type=password placeholder="Choose a password (6+ characters)">
+<button class=p onclick="join()">Join</button></div><p id=msg class="m bad">${esc(m)}</p>`}
+
+window.login=async()=>{const u=val("u").trim();try{await signInWithEmailAndPassword(auth,u.includes("@")?u:synth(u),val("p"))}catch(e){say("Wrong roll number or password.")}};
+window.forgot=async()=>{const u=val("u").trim();if(!u.includes("@"))return say("Reset by email works only after you add an email in your account. Otherwise ask your admin for a new code.");try{await sendPasswordResetEmail(auth,u);say("Reset link sent. Check your inbox.")}catch(e){say("Could not send. Check the email address.")}};
+window.join=async()=>{const r=norm(val("jr")),c=val("jc").trim().toUpperCase(),p=val("jp");
+if(!r||!c||p.length<6)return say("Fill all three fields. The password needs 6 or more characters.");
+joining=true;let cu,fresh=false;
+try{try{cu=(await createUserWithEmailAndPassword(auth,synth(r),p)).user;fresh=true}catch(e){if(e.code!="auth/email-already-in-use")throw e;cu=(await signInWithEmailAndPassword(auth,synth(r),p)).user}
+await updateDoc(doc(db,"students",r),{uid:cu.uid,claim:c});joining=false;route(cu)}
+catch(e){joining=false;if(cu&&fresh)await deleteUser(cu).catch(()=>{});await signOut(auth).catch(()=>{});loginView("That roll number or code did not work, or this roll number has already joined. Check and try again, or ask your admin.")}};
+window.out=()=>signOut(auth);
+
+async function route(u){if(!u)return loginView();A.innerHTML="<p class=m>Loading…</p>";
+try{if((await getDoc(doc(db,"admins",u.uid))).exists())return adminView();
+const s=await getDocs(query(collection(db,"students"),where("uid","==",u.uid)));
+if(s.empty)return A.innerHTML=`<div class=c>Your login is not linked to a student yet. Ask your admin.</div><button onclick="out()">Log out</button>`;
+studentView(s.docs[0].id,s.docs[0].data())}catch(e){A.innerHTML=`<div class=c>Something went wrong: ${esc(e.message)}</div><button onclick="out()">Log out</button>`}}
+onAuthStateChanged(auth,u=>{if(!joining)route(u)});
+
+async function studentView(roll,s){
+const[ss,ms]=await Promise.all([getDocs(query(collection(db,"sessions"),orderBy("startAt"))),getDocs(query(collection(db,"marks"),where("uid","==",auth.currentUser.uid)))]);
+const got=new Set(ms.docs.map(d=>d.data().sid)),now=Date.now(),wk=7*864e5;
+const past=ss.docs.map(d=>({id:d.id,...d.data(),t:d.data().startAt.toMillis()})).filter(x=>x.t<=now);
+const sub={};past.forEach(x=>{const o=sub[x.subject]??={a:0,n:0};o.n++;if(got.has(x.id))o.a++});
+const att=past.filter(x=>got.has(x.id)).length,o=pct(att,past.length);
+const todo=past.filter(x=>!got.has(x.id)&&now-x.t<wk).reverse(),abs=past.filter(x=>!got.has(x.id)&&now-x.t>=wk).reverse();
+A.innerHTML=`<h1>Hi, ${esc(s.name)}</h1><p class=m>Roll no. ${esc(s.roll)}</p>
+<div class=c><p class=m style="margin:0">Overall attendance</p><p class="${o<75?"bad":"ok"}" style="font-size:30px;margin:0">${o}%</p><p class=m style="margin:0">${att} of ${past.length} classes</p></div>
+<div class=c><h2>By subject</h2>${Object.entries(sub).map(([k,v])=>{const p=pct(v.a,v.n);return`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><span class="${p<75?"bad":""}">${p}%${p<75?", below 75%":""}</span></div><div class=bar><i style="width:${p}%;${p<75?"background:var(--bad)":""}"></i></div></div>`}).join("")||"<p class=m>No classes have happened yet.</p>"}</div>
+<div class=c><h2>Mark attendance</h2><p class=m>You can mark a class from its start time, up to 7 days later.</p>${todo.map(x=>`<div class=r><span>${esc(x.subject)}<br><span class=m>${fmt(x.t)}</span></span><button class=p onclick="mark('${x.id}','${roll}')">Present</button></div>`).join("")||"<p class=m>Nothing to mark right now.</p>"}</div>
+<div class=c><h2>Absent</h2>${abs.map(x=>`<div class=r><span>${esc(x.subject)}</span><span class=m>${fmt(x.t)}</span></div>`).join("")||"<p class=m>No absences.</p>"}</div>
+<div class=c><h2>Add an email for recovery</h2><input id=em type=email placeholder="you@example.com"><button onclick="addEmail()">Send verification link</button><p class=m>After you verify it, log in with your email and the same password.</p></div>
+<button onclick="out()">Log out</button><p id=msg class=m></p>`}
+window.mark=async(sid,roll)=>{try{await setDoc(doc(db,"marks",sid+"_"+roll),{roll,uid:auth.currentUser.uid,sid,at:serverTimestamp()});route(auth.currentUser)}catch(e){alert("Could not mark this class. It may not have started yet, or it is older than 7 days.")}};
+window.addEmail=async()=>{try{await verifyBeforeUpdateEmail(auth.currentUser,val("em").trim());say("Check your inbox and tap the verification link.")}catch(e){say(e.code=="auth/requires-recent-login"?"Log out, log in again, then retry.":"Could not send. Check the email address.")}};
+
+async function adminView(){
+const[st,ss,ms]=await Promise.all([getDocs(collection(db,"students")),getDocs(query(collection(db,"sessions"),orderBy("startAt"))),getDocs(collection(db,"marks"))]);
+const R=st.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+const now=Date.now(),SS=ss.docs.map(d=>({id:d.id,...d.data(),t:d.data().startAt.toMillis()})),past=SS.filter(x=>x.t<=now),M=new Set(ms.docs.map(d=>d.id));
+const rep=R.map(r=>{const a=past.filter(x=>M.has(x.id+"_"+r.id)).length;return{...r,a,n:past.length,p:pct(a,past.length)}});
+window.csv=()=>{const t="Roll,Name,Attended,Total,Percent\n"+rep.map(r=>[r.roll,r.name,r.a,r.n,r.p].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="attendance.csv";a.click()};
+A.innerHTML=`<h1>Admin</h1>
+<div class=c><h2>Add students</h2><p class=m>One per line: roll number, then name. You can paste straight from Excel. Existing students are skipped.</p><textarea id=ta rows=4></textarea><button class=p onclick="addSt()">Add students</button></div>
+<div class=c><h2>Add class</h2><input id=cs placeholder="Subject"><input id=cd type=date><input id=ct type=time><input id=cw type=number placeholder="Repeat weekly for how many weeks (1 = once)"><button class=p onclick="addClass()">Add class</button></div>
+<div class=c><h2>Classes</h2>${SS.slice().reverse().slice(0,20).map(x=>`<div class=r><span>${esc(x.subject)}<br><span class=m>${fmt(x.t)}</span></span><span><button onclick="edit('${x.id}')">Attendance</button><button onclick="delSes('${x.id}')">Delete</button></span></div>`).join("")||"<p class=m>No classes yet.</p>"}</div>
+<div class=c><h2>Students</h2>${rep.map(r=>`<div class=r><span>${esc(r.name)}<br><span class=m>${esc(r.roll)}: ${r.a} of ${r.n}, <span class="${r.p<75?"bad":"ok"}">${r.p}%</span></span></span><span class=m style="text-align:right">${r.uid?"Joined":"Code <b>"+r.code+"</b>"}<br><button onclick="newCode('${r.id}')">New code</button></span></div>`).join("")||"<p class=m>No students yet.</p>"}<button onclick="csv()">Download CSV</button></div>
+<button onclick="out()">Log out</button><p id=msg class=m></p>`}
+window.adminView=adminView;
+window.addSt=async()=>{const have=new Set((await getDocs(collection(db,"students"))).docs.map(d=>d.id)),b=writeBatch(db);let n=0;
+for(const l of val("ta").split(/\r?\n/)){const p=l.split(/[,\t]/),r=norm(p[0]||""),nm=p.slice(1).join(" ").trim();if(!r||!nm||have.has(r))continue;have.add(r);b.set(doc(db,"students",r),{roll:p[0].trim(),name:nm,code:gen(),uid:null});n++}
+if(n)await b.commit();adminView()};
+window.addClass=async()=>{const s=val("cs").trim(),d=val("cd"),t=val("ct"),w=Math.max(1,Math.min(30,+val("cw")||1));if(!s||!d||!t)return say("Fill in the subject, date and time.");
+const b=writeBatch(db),base=new Date(d+"T"+t);for(let i=0;i<w;i++){const x=new Date(base);x.setDate(x.getDate()+7*i);b.set(doc(collection(db,"sessions")),{subject:s,startAt:Timestamp.fromDate(x)})}await b.commit();adminView()};
+window.delSes=async id=>{if(confirm("Delete this class?")){await deleteDoc(doc(db,"sessions",id));adminView()}};
+window.newCode=async id=>{if(confirm("Make a new code for this student? Delete their old login in Firebase Authentication first.")){await updateDoc(doc(db,"students",id),{code:gen(),uid:null});adminView()}};
+window.edit=async sid=>{const[st,ms,se]=await Promise.all([getDocs(collection(db,"students")),getDocs(query(collection(db,"marks"),where("sid","==",sid))),getDoc(doc(db,"sessions",sid))]);
+const on=new Set(ms.docs.map(d=>d.data().roll)),s=se.data(),R=st.docs.filter(d=>d.data().uid).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+A.innerHTML=`<h1>${esc(s.subject)}</h1><p class=m>${fmt(s.startAt.toMillis())}</p><div class=c>${R.map(d=>{const p=on.has(d.id);return`<div class=r><span>${esc(d.data().name)}</span><button class="${p?"p":""}" onclick="tog('${sid}','${d.id}','${d.data().uid}',${p})">${p?"Present":"Absent"}</button></div>`}).join("")||"<p class=m>No students have joined yet.</p>"}</div><button onclick="adminView()">Back</button>`};
+window.tog=async(sid,r,uid,p)=>{const ref=doc(db,"marks",sid+"_"+r);p?await deleteDoc(ref):await setDoc(ref,{roll:r,uid,sid,at:serverTimestamp()});edit(sid)};
+</script></body></html>
