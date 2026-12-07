@@ -14,13 +14,26 @@ h1{font-size:27px;margin:6px 0 2px;font-weight:700}h2{font-size:15px;margin:0 0 
 input,textarea,select{font:inherit;color:inherit;width:100%;padding:11px 12px;margin:4px 0;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08)}
 select option{color:#000}
 button{font:inherit;color:inherit;padding:9px 14px;margin:4px 6px 4px 0;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.1);cursor:pointer}
-button.p{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;color:#fff}
+button.p,button.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;color:#fff}
+button.d{padding:6px 4px;min-width:62px;font-size:12px;line-height:1.3;margin:3px 5px 3px 0;border-radius:12px}
 .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}
 .m{color:var(--mu);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}
 .bar{height:7px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:5px}.bar i{display:block;height:7px;border-radius:4px}
 .n{display:flex;gap:12px;align-items:flex-start}.n b{flex:none;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#d946ef);display:grid;place-items:center}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(167,139,250,.2);color:#d8ccff;font-size:12px}
-</style></head><body><main id="a"></main>
+#wl{position:fixed;inset:0;z-index:99;background:#07060c;display:grid;place-items:center;text-align:center;animation:wo .7s 2.6s forwards}
+#wl p{margin:0;color:#c4b5fd;letter-spacing:.3em;text-transform:uppercase;font-size:13px;animation:up .9s both}
+#wl h1{font-size:50px;margin:8px 0;background:linear-gradient(90deg,#c4b5fd,#f0abfc,#c4b5fd);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s .3s both,sh 2.4s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes sh{to{background-position:200% center}}
+@keyframes wo{to{opacity:0;visibility:hidden}}
+.fl{position:fixed;z-index:1;pointer-events:none}
+@keyframes fly{from{transform:translateX(-14vw)}to{transform:translateX(114vw) translateY(-6vh)}}
+@keyframes fall{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(112vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){#wl{animation-duration:.01s;animation-delay:.6s}}
+</style></head><body>
+<div id="wl"><div><p>Welcome</p><h1>Section C</h1><p style="letter-spacing:.15em">MBA attendance</p></div></div>
+<main id="a"></main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,deleteUser,sendPasswordResetEmail,verifyBeforeUpdateEmail}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -31,6 +44,7 @@ const norm=s=>s.trim().toLowerCase().replace(/[^a-z0-9]/g,""),synth=s=>norm(s)+"
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const val=i=>document.getElementById(i).value,say=t=>{document.getElementById("msg").textContent=t};
 const fmt=t=>new Date(t).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const dd=t=>new Date(t).toLocaleDateString([],{day:"numeric",month:"short"});
 const pct=(a,n)=>n?Math.round(100*a/n):0;
 const PAL=["#a78bfa","#f0abfc","#67e8f9","#fcd34d","#86efac","#fda4af"],col=k=>PAL[[...k].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];
 const gen=()=>{const al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";return[...crypto.getRandomValues(new Uint8Array(10))].map(x=>al[x%32]).join("")};
@@ -38,7 +52,13 @@ const ring=o=>`<svg width=120 height=120 viewBox="0 0 120 120" style="flex:none"
 const DAYS={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
 let joining=false;
 
-function loginView(m=""){A.innerHTML=`<p class=m style="margin:0">Welcome</p><h1>MBA attendance</h1><p class=m style="margin:0 0 14px">Mark it. Track it. Stay above 75%.</p>
+const sea=(()=>{const q=new URLSearchParams(location.search).get("season"),d=new Date(),m=d.getMonth()+1,x=d.getDate();return q||(m==12?"xmas":m==1&&x>=8&&x<=16?"kite":"")})();
+if(sea&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const f=document.createElement("div"),r=(a,b)=>a+Math.random()*(b-a);document.body.append(f);
+const add=(ch,css)=>{const e=document.createElement("span");e.className="fl";e.textContent=ch;e.style.cssText=css;f.append(e)};
+if(sea=="xmas"){for(let i=0;i<5;i++)add("🎅",`top:${r(4,75)}vh;font-size:${r(22,34)}px;animation:fly ${r(11,20)}s linear ${-r(0,18)}s infinite`);for(let i=0;i<14;i++)add("❄",`left:${r(0,96)}vw;font-size:${r(12,20)}px;opacity:.8;animation:fall ${r(7,14)}s linear ${-r(0,12)}s infinite`)}
+else for(let i=0;i<7;i++)add("🪁",`top:${r(4,70)}vh;font-size:${r(24,38)}px;animation:fly ${r(12,22)}s linear ${-r(0,20)}s infinite`)}
+
+function loginView(m=""){A.innerHTML=`<p class=m style="margin:0">Welcome, Section C</p><h1>MBA attendance</h1><p class=m style="margin:0 0 14px">Mark it. Track it. Stay above 75%.</p>
 <div class=g><h2>Log in</h2><input id=u placeholder="Roll number or email" autocapitalize=off><input id=p type=password placeholder="Password">
 <button class=p onclick="login()">Log in</button><button onclick="forgot()">Forgot password</button></div>
 <div class=g><h2>First time? Join with your code</h2><input id=jr placeholder="Roll number"><input id=jc placeholder="Secret code" autocapitalize=characters><input id=jp type=password placeholder="Choose a password (6+ characters)">
@@ -63,28 +83,29 @@ onAuthStateChanged(auth,u=>{if(!joining)route(u)});
 
 async function studentView(roll,s){const uid=auth.currentUser.uid;
 const[ss,ms,m1,m2]=await Promise.all([getDocs(query(collection(db,"sessions"),orderBy("startAt"))),getDocs(query(collection(db,"marks"),where("uid","==",uid))),getDocs(query(collection(db,"msgs"),where("toUid","==","all"))),getDocs(query(collection(db,"msgs"),where("toUid","==",uid)))]);
-const got=new Set(ms.docs.map(d=>d.data().sid)),now=Date.now(),wk=7*864e5,day=new Date().toDateString();
+const got=new Set(ms.docs.map(d=>d.data().sid)),now=Date.now(),W=5*864e5,day=new Date().toDateString();
 const all=ss.docs.map(d=>({id:d.id,...d.data(),t:d.data().startAt.toMillis()})),past=all.filter(x=>x.t<=now);
-const sub={};past.forEach(x=>{const o=sub[x.subject]??={a:0,n:0};o.n++;if(got.has(x.id))o.a++});
-const att=past.filter(x=>got.has(x.id)).length,o=pct(att,past.length);
+const sub={};past.forEach(x=>{const o=sub[x.subject]??={a:0,n:0,th:"",l:[]};o.n++;if(x.teacher)o.th=x.teacher;if(got.has(x.id))o.a++;if(now-x.t<W)o.l.push(x)});
+const att=past.filter(x=>got.has(x.id)).length,o=pct(att,past.length),pend=past.filter(x=>!got.has(x.id)&&now-x.t<W).length;
 let st=0;for(let i=past.length-1;i>=0&&got.has(past[i].id);i--)st++;
-const today=all.filter(x=>new Date(x.t).toDateString()==day),todo=past.filter(x=>!got.has(x.id)&&now-x.t<wk&&new Date(x.t).toDateString()!=day).reverse(),abs=past.filter(x=>!got.has(x.id)&&now-x.t>=wk).reverse();
+const today=all.filter(x=>new Date(x.t).toDateString()==day),abs=past.filter(x=>!got.has(x.id)&&now-x.t>=W).reverse();
 const msgs=[...m1.docs,...m2.docs].map(d=>d.data()).sort((a,b)=>(b.at?.toMillis?.()||0)-(a.at?.toMillis?.()||0)).slice(0,3);
 const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
-const row=x=>`<div class=r><span>${esc(x.subject)}<br><span class=m>${x.teacher?esc(x.teacher)+", ":""}${fmt(x.t)}</span></span>${got.has(x.id)?'<span class=tag>Present</span>':x.t>now?'<span class=m>Upcoming</span>':`<button class=p onclick="mark('${x.id}','${roll}')">Present</button>`}</div>`;
-A.innerHTML=`<p class=m style="margin:0">${gr}</p><h1>${esc(s.name.split(" ")[0])}</h1><p class=m style="margin:0 0 14px">Roll no. ${esc(s.roll)}</p>
+const row=x=>`<div class=r><span>${esc(x.subject)}<br><span class=m>${x.teacher?esc(x.teacher)+", ":""}${fmt(x.t)}</span></span>${got.has(x.id)?'<span class=tag>Present</span>':x.t>now?'<span class=m>Upcoming</span>':`<button class=p onclick="tg('${x.id}','${roll}',false)">Present</button>`}</div>`;
+A.innerHTML=`<p class=m style="margin:0">${gr}</p><h1>${esc(s.name.split(" ")[0])}</h1><p class=m style="margin:0 0 14px">Roll no. ${esc(s.roll)}, Section C</p>
+${pend?`<div class="g n"><b>!</b><div><p class=m style="margin:0">Heads up</p><p style="margin:2px 0 0">You have ${pend} unmarked class${pend>1?"es":""} from the last 5 days. Tap them in the subject cards below.</p></div></div>`:""}
 ${msgs.map(x=>`<div class="g n"><b>✦</b><div><p class=m style="margin:0">A note for you</p><p style="margin:2px 0 0">${esc(x.text)}</p></div></div>`).join("")}
 <div class=g style="display:flex;align-items:center;gap:16px">${ring(o)}<div><p style="margin:0;font-size:17px;font-weight:600">${att} of ${past.length} classes</p><p class=m style="margin:2px 0 6px">${o<75?"Below the 75% mark":"Above the 75% mark"}</p>${st>1?`<span class=tag>${st} in a row</span>`:""}</div></div>
 <div class=g><h2>Today</h2>${today.map(row).join("")||"<p class=m>No classes today.</p>"}</div>
-${todo.length?`<div class=g><h2>Still to mark</h2><p class=m>You can mark a class up to 7 days after it starts.</p>${todo.map(row).join("")}</div>`:""}
-<div class=g><h2>By subject</h2>${Object.entries(sub).map(([k,v])=>{const p=pct(v.a,v.n);return`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><span class="${p<75?"bad":""}">${p}%</span></div><div class=bar><i style="width:${p}%;background:${p<75?"var(--bad)":col(k)}"></i></div></div>`}).join("")||"<p class=m>No classes have happened yet.</p>"}</div>
-<div class=g><h2>Absent</h2>${abs.map(x=>`<div class=r><span>${esc(x.subject)}</span><span class=m>${fmt(x.t)}</span></div>`).join("")||"<p class=m>No absences. Nice.</p>"}</div>
+<p class=m style="margin:0 0 6px">Your subjects</p>
+${Object.entries(sub).map(([k,v])=>{const p=pct(v.a,v.n);return`<div class=g><div style="display:flex;justify-content:space-between;align-items:center"><span><b>${esc(k)}</b><br><span class=m>${esc(v.th)}</span></span><span class="${p<75?"bad":"ok"}" style="font-size:22px">${p}%</span></div><div class=bar><i style="width:${p}%;background:${p<75?"var(--bad)":col(k)}"></i></div><p class=m style="margin:10px 0 2px">Last 5 days. Tap a day to mark or change it.</p>${v.l.slice(-5).map(x=>`<button class="d ${got.has(x.id)?"on":""}" onclick="tg('${x.id}','${roll}',${got.has(x.id)})">${dd(x.t)}<br>${got.has(x.id)?"Present":"Absent"}</button>`).join("")||"<span class=m>No classes in the last 5 days.</span>"}</div>`}).join("")||"<div class=g><p class=m style='margin:0'>No classes have happened yet.</p></div>"}
+<div class=g><h2>Older absences</h2>${abs.map(x=>`<div class=r><span>${esc(x.subject)}</span><span class=m>${fmt(x.t)}</span></div>`).join("")||"<p class=m>None. Nice.</p>"}<p class=m>Older than 5 days? Ask your admin to fix it.</p></div>
 <div class=g><h2>Add an email for recovery</h2><input id=em type=email placeholder="you@example.com"><button onclick="addEmail()">Send verification link</button><p class=m>After you verify it, log in with your email and the same password.</p></div>
 <button onclick="out()">Log out</button><p id=msg class=m></p>`}
-window.mark=async(sid,roll)=>{try{await setDoc(doc(db,"marks",sid+"_"+roll),{roll,uid:auth.currentUser.uid,sid,at:serverTimestamp()});route(auth.currentUser)}catch(e){alert("Could not mark this class. It may not have started yet, or it is older than 7 days.")}};
+window.tg=async(sid,roll,on)=>{const r=doc(db,"marks",sid+"_"+roll);try{on?await deleteDoc(r):await setDoc(r,{roll,uid:auth.currentUser.uid,sid,at:serverTimestamp()});route(auth.currentUser)}catch(e){alert("Could not change this. A class can be changed for 5 days only, and only after it has started.")}};
 window.addEmail=async()=>{try{await verifyBeforeUpdateEmail(auth.currentUser,val("em").trim());say("Check your inbox and tap the verification link.")}catch(e){say(e.code=="auth/requires-recent-login"?"Log out, log in again, then retry.":"Could not send. Check the email address.")}};
 
-async function adminView(){
+async function adminView(m=""){
 const[st,ss,ms,mg]=await Promise.all([getDocs(collection(db,"students")),getDocs(query(collection(db,"sessions"),orderBy("startAt"))),getDocs(collection(db,"marks")),getDocs(collection(db,"msgs"))]);
 const R=st.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
 const now=Date.now(),SS=ss.docs.map(d=>({id:d.id,...d.data(),t:d.data().startAt.toMillis()})),past=SS.filter(x=>x.t<=now),M=new Set(ms.docs.map(d=>d.id));
@@ -92,35 +113,27 @@ const rep=R.map(r=>{const a=past.filter(x=>M.has(x.id+"_"+r.id)).length;return{.
 const nm={all:"Everyone"};R.forEach(r=>{if(r.uid)nm[r.uid]=r.name});
 const MG=mg.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at?.toMillis?.()||0)-(a.at?.toMillis?.()||0)).slice(0,8);
 window.csv=()=>{const t="Roll,Name,Attended,Total,Percent\n"+rep.map(r=>[r.roll,r.name,r.a,r.n,r.p].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="attendance.csv";a.click()};
-A.innerHTML=`<h1>Admin</h1><p class=m style="margin:0 0 14px">Your control room</p>
+A.innerHTML=`<h1>Admin</h1><p class=m style="margin:0 0 14px">Your control room</p>${m?`<div class=g>${esc(m)}</div>`:""}
 <div class=g><h2>Send a note</h2><select id=mto><option value=all>Everyone</option>${R.filter(r=>r.uid).map(r=>`<option value="${r.uid}">${esc(r.name)}</option>`).join("")}</select><textarea id=mt rows=3 placeholder="Write a joke or a message"></textarea><button class=p onclick="sendMsg()">Send</button>${MG.map(x=>`<div class=r><span class=m>To ${esc(nm[x.toUid]||"a student")}: ${esc(x.text)}</span><button onclick="delMsg('${x.id}')">Delete</button></div>`).join("")}</div>
-<div class=g><h2>Add students</h2><p class=m>One per line: roll number, then name. You can paste straight from Excel. Existing students are skipped.</p><textarea id=ta rows=4></textarea><button class=p onclick="addSt()">Add students</button></div>
+<div class=g><h2>Add students</h2><p class=m>One per line: roll number, then name. A roll number alone also works. You can paste straight from Excel. Existing students are skipped.</p><textarea id=ta rows=4></textarea><button class=p onclick="addSt()">Add students</button></div>
 <div class=g><h2>Weekly timetable</h2><p class=m>One class per line: day, time (24-hour), subject, teacher. Example: Mon, 10:00, Marketing, Prof Sharma</p><textarea id=tt rows=5></textarea><p class=m style="margin:4px 0 0">Semester starts</p><input id=ts type=date><p class=m style="margin:4px 0 0">Semester ends</p><input id=te type=date><button class=p onclick="mkTT()">Create all classes</button><p class=m>Run this once per semester. Running it again adds every class twice.</p></div>
 <div class=g><h2>Holiday</h2><input id=cx type=date><button onclick="cancelDay()">Delete all classes on this date</button></div>
 <div class=g><h2>Add one class</h2><input id=cs placeholder="Subject"><input id=cth placeholder="Teacher (optional)"><input id=cd type=date><input id=ct type=time><button class=p onclick="addClass()">Add class</button></div>
 <div class=g><h2>Classes</h2>${SS.slice().reverse().slice(0,20).map(x=>`<div class=r><span>${esc(x.subject)}<br><span class=m>${x.teacher?esc(x.teacher)+", ":""}${fmt(x.t)}</span></span><span><button onclick="edit('${x.id}')">Attendance</button><button onclick="delSes('${x.id}')">Delete</button></span></div>`).join("")||"<p class=m>No classes yet.</p>"}</div>
-<div class=g><h2>Students</h2>${rep.map(r=>`<div class=r><span>${esc(r.name)}<br><span class=m>${esc(r.roll)}: ${r.a} of ${r.n}, <span class="${r.p<75?"bad":"ok"}">${r.p}%</span></span></span><span class=m style="text-align:right">${r.uid?"Joined":"Code <b>"+r.code+"</b>"}<br><button onclick="newCode('${r.id}')">New code</button></span></div>`).join("")||"<p class=m>No students yet.</p>"}<button onclick="csv()">Download CSV</button></div>
+<div class=g><h2>Students</h2>${rep.map(r=>`<div class=r><span>${esc(r.name)}<br><span class=m>${esc(r.roll)}: ${r.a} of ${r.n}, <span class="${r.p<75?"bad":"ok"}">${r.p}%</span></span></span><span class=m style="text-align:right">${r.uid?"Joined":"Code <b>"+r.code+"</b>"}<br><button onclick="newCode('${r.id}')">New code</button><button onclick="delSt('${r.id}')">Remove</button></span></div>`).join("")||"<p class=m>No students yet.</p>"}<button onclick="csv()">Download CSV</button></div>
 <button onclick="out()">Log out</button><p id=msg class=m></p>`}
 window.adminView=adminView;
-window.sendMsg=async()=>{const t=val("mt").trim();if(!t)return say("Write a message first.");await setDoc(doc(collection(db,"msgs")),{toUid:val("mto"),text:t,at:serverTimestamp()});adminView()};
+window.sendMsg=async()=>{const t=val("mt").trim();if(!t)return say("Write a message first.");await setDoc(doc(collection(db,"msgs")),{toUid:val("mto"),text:t,at:serverTimestamp()});adminView("Note sent.")};
 window.delMsg=async id=>{await deleteDoc(doc(db,"msgs",id));adminView()};
-window.addSt=async()=>{const have=new Set((await getDocs(collection(db,"students"))).docs.map(d=>d.id)),b=writeBatch(db);let n=0;
-for(const l of val("ta").split(/\r?\n/)){const p=l.split(/[,\t]/),r=norm(p[0]||""),nm=p.slice(1).join(" ").trim();if(!r||!nm||have.has(r))continue;have.add(r);b.set(doc(db,"students",r),{roll:p[0].trim(),name:nm,code:gen(),uid:null});n++}
-if(n)await b.commit();adminView()};
+window.addSt=async()=>{const have=new Set((await getDocs(collection(db,"students"))).docs.map(d=>d.id)),b=writeBatch(db);let n=0,sk=0;
+for(const l of val("ta").split(/\r?\n/)){if(!l.trim())continue;const p=l.split(/[,\t]/),r=norm(p[0]||""),nm=p.slice(1).join(" ").trim()||p[0].trim();if(!r||have.has(r)){sk++;continue}have.add(r);b.set(doc(db,"students",r),{roll:p[0].trim(),name:nm,code:gen(),uid:null});n++}
+if(n)await b.commit();adminView(n+" student"+(n==1?"":"s")+" added"+(sk?", "+sk+" line"+(sk==1?"":"s")+" skipped (empty or already added).":"."))};
+window.delSt=async id=>{if(confirm("Remove this student from the roster? Their login stays in Firebase Authentication until you delete it there.")){await deleteDoc(doc(db,"students",id));adminView("Student removed.")}};
 window.mkTT=async()=>{const rows=val("tt").split(/\r?\n/).map(l=>l.split(",").map(s=>s.trim())).filter(p=>p.length>=3&&DAYS[p[0].slice(0,3).toLowerCase()]!==undefined&&/^\d{1,2}:\d{2}$/.test(p[1])&&p[2]);
 const s=val("ts"),e=val("te");if(!rows.length||!s||!e)return say("Add timetable lines and both dates.");
 const out=[];for(let d=new Date(s+"T00:00"),end=new Date(e+"T00:00");d<=end;d.setDate(d.getDate()+1))for(const p of rows)if(DAYS[p[0].slice(0,3).toLowerCase()]==d.getDay()){const[h,m]=p[1].split(":");out.push({subject:p[2],teacher:p.slice(3).join(", "),startAt:Timestamp.fromDate(new Date(d.getFullYear(),d.getMonth(),d.getDate(),+h,+m))})}
 if(!out.length)return say("No classes matched those dates.");if(!confirm("Create "+out.length+" classes?"))return;
-for(let i=0;i<out.length;i+=400){const b=writeBatch(db);out.slice(i,i+400).forEach(x=>b.set(doc(collection(db,"sessions")),x));await b.commit()}adminView()};
+for(let i=0;i<out.length;i+=400){const b=writeBatch(db);out.slice(i,i+400).forEach(x=>b.set(doc(collection(db,"sessions")),x));await b.commit()}adminView(out.length+" classes created.")};
 window.cancelDay=async()=>{const d=val("cx");if(!d)return say("Pick a date.");const a=new Date(d+"T00:00"),b=new Date(a);b.setDate(b.getDate()+1);
 const q=await getDocs(query(collection(db,"sessions"),where("startAt",">=",Timestamp.fromDate(a)),where("startAt","<",Timestamp.fromDate(b))));
-if(!q.size)return say("No classes on that date.");if(!confirm("Delete "+q.size+" classes on that day?"))return;
-const w=writeBatch(db);q.docs.forEach(x=>w.delete(x.ref));await w.commit();adminView()};
-window.addClass=async()=>{const s=val("cs").trim(),d=val("cd"),t=val("ct");if(!s||!d||!t)return say("Fill in the subject, date and time.");await setDoc(doc(collection(db,"sessions")),{subject:s,teacher:val("cth").trim(),startAt:Timestamp.fromDate(new Date(d+"T"+t))});adminView()};
-window.delSes=async id=>{if(confirm("Delete this class?")){await deleteDoc(doc(db,"sessions",id));adminView()}};
-window.newCode=async id=>{if(confirm("Make a new code for this student? Delete their old login in Firebase Authentication first.")){await updateDoc(doc(db,"students",id),{code:gen(),uid:null});adminView()}};
-window.edit=async sid=>{const[st,ms,se]=await Promise.all([getDocs(collection(db,"students")),getDocs(query(collection(db,"marks"),where("sid","==",sid))),getDoc(doc(db,"sessions",sid))]);
-const on=new Set(ms.docs.map(d=>d.data().roll)),s=se.data(),R=st.docs.filter(d=>d.data().uid).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
-A.innerHTML=`<h1>${esc(s.subject)}</h1><p class=m style="margin:0 0 14px">${fmt(s.startAt.toMillis())}</p><div class=g>${R.map(d=>{const p=on.has(d.id);return`<div class=r><span>${esc(d.data().name)}</span><button class="${p?"p":""}" onclick="tog('${sid}','${d.id}','${d.data().uid}',${p})">${p?"Present":"Absent"}</button></div>`}).join("")||"<p class=m>No students have joined yet.</p>"}</div><button onclick="adminView()">Back</button>`};
-window.tog=async(sid,r,uid,p)=>{const ref=doc(db,"marks",sid+"_"+r);p?await deleteDoc(ref):await setDoc(ref,{roll:r,uid,sid,at:serverTimestamp()});edit(sid)};
-</script></body></html>
+if(!q.siz
