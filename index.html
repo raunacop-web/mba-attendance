@@ -136,4 +136,13 @@ if(!out.length)return say("No classes matched those dates.");if(!confirm("Create
 for(let i=0;i<out.length;i+=400){const b=writeBatch(db);out.slice(i,i+400).forEach(x=>b.set(doc(collection(db,"sessions")),x));await b.commit()}adminView(out.length+" classes created.")};
 window.cancelDay=async()=>{const d=val("cx");if(!d)return say("Pick a date.");const a=new Date(d+"T00:00"),b=new Date(a);b.setDate(b.getDate()+1);
 const q=await getDocs(query(collection(db,"sessions"),where("startAt",">=",Timestamp.fromDate(a)),where("startAt","<",Timestamp.fromDate(b))));
-if(!q.siz
+if(!q.size)return say("No classes on that date.");if(!confirm("Delete "+q.size+" classes on that day?"))return;
+const w=writeBatch(db);q.docs.forEach(x=>w.delete(x.ref));await w.commit();adminView(q.size+" classes deleted.")};
+window.addClass=async()=>{const s=val("cs").trim(),d=val("cd"),t=val("ct");if(!s||!d||!t)return say("Fill in the subject, date and time.");await setDoc(doc(collection(db,"sessions")),{subject:s,teacher:val("cth").trim(),startAt:Timestamp.fromDate(new Date(d+"T"+t))});adminView("Class added.")};
+window.delSes=async id=>{if(confirm("Delete this class?")){await deleteDoc(doc(db,"sessions",id));adminView()}};
+window.newCode=async id=>{if(confirm("Make a new code for this student? Delete their old login in Firebase Authentication first.")){await updateDoc(doc(db,"students",id),{code:gen(),uid:null});adminView("New code made.")}};
+window.edit=async sid=>{const[st,ms,se]=await Promise.all([getDocs(collection(db,"students")),getDocs(query(collection(db,"marks"),where("sid","==",sid))),getDoc(doc(db,"sessions",sid))]);
+const on=new Set(ms.docs.map(d=>d.data().roll)),s=se.data(),R=st.docs.filter(d=>d.data().uid).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+A.innerHTML=`<h1>${esc(s.subject)}</h1><p class=m style="margin:0 0 14px">${fmt(s.startAt.toMillis())}</p><div class=g>${R.map(d=>{const p=on.has(d.id);return`<div class=r><span>${esc(d.data().name)}</span><button class="${p?"p":""}" onclick="tog('${sid}','${d.id}','${d.data().uid}',${p})">${p?"Present":"Absent"}</button></div>`}).join("")||"<p class=m>No students have joined yet.</p>"}</div><button onclick="adminView()">Back</button>`};
+window.tog=async(sid,r,uid,p)=>{const ref=doc(db,"marks",sid+"_"+r);p?await deleteDoc(ref):await setDoc(ref,{roll:r,uid,sid,at:serverTimestamp()});edit(sid)};
+</script></body></html>
