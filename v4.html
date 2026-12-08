@@ -242,3 +242,58 @@ window.edit=id=>{EA=id;tab="ea";renderA();scrollTo(0,0)};
 window.tog=wrap(async(sid,r,uid)=>{const k=sid+"_"+r,ref=doc(db,"marks",k);if(D.M.has(k)){await deleteDoc(ref);D.M.delete(k)}else{await setDoc(ref,{roll:r,uid,sid,at:serverTimestamp()});D.M.add(k)}renderA()});
 window.allP=wrap(async on=>{const b=writeBatch(db);D.R.filter(r=>r.uid).forEach(r=>{const k=EA+"_"+r.id;if(on&&!D.M.has(k))b.set(doc(db,"marks",k),{roll:r.id,uid:r.uid,sid:EA,at:serverTimestamp()});if(!on&&D.M.has(k))b.delete(doc(db,"marks",k))});await b.commit();await done(on?"Everyone marked present":"Cleared")});
 </script></body></html>
+<script type="module">
+import{getApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const db=getFirestore(getApp()),$=i=>document.getElementById(i),A=$("app");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wn=d=>{d=String(d||"").replace(/\D/g,"");return d.length==10?"91"+d:d};
+const PJ="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const sy=document.createElement("style");
+sy.textContent="#vw{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#0b0d14}#vw.on{display:flex}.vh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}.vh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.vh span{display:flex;flex:none}.vb{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}.vb canvas{display:block;width:100%;margin:0 0 10px;border-radius:10px;background:#fff}";
+document.head.append(sy);
+let CC={cname:"",cwa:""},FT="Locked out";
+
+/* In-app file viewer. Download is a separate button. */
+const lib=()=>window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=PJ;s.onload=ok;s.onerror=no;document.head.append(s)});
+async function pdf(bl,b){b.innerHTML='<p class=m style="padding:16px">Opening…</p>';
+try{await lib();const g=window.pdfjsLib;g.GlobalWorkerOptions.workerSrc=window.__pw||PW;const p=await g.getDocument({data:new Uint8Array(await bl.arrayBuffer())}).promise;b.innerHTML="";const w=b.clientWidth-24,dpr=Math.min(devicePixelRatio||1,2);
+for(let i=1;i<=Math.min(p.numPages,60);i++){const pg=await p.getPage(i),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/v0.width*dpr}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;b.append(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
+if(p.numPages>60)b.insertAdjacentHTML("beforeend","<p class=m>Only the first 60 pages are shown here. Use Download for the rest.</p>")}
+catch(e){b.innerHTML='<p class=m style="padding:16px">This PDF could not be shown here. Tap Download to open it.</p>'}}
+function view(f,bl,url){let v=$("vw");if(!v){v=document.createElement("div");v.id="vw";document.body.append(v)}
+v.innerHTML=`<div class=vh><b>${esc(f.name)}</b><span><a class="bt sm" href="${url}" download="${esc(f.name)}">Download</a><button class="bt sm p" onclick="vx()">Close</button></span></div><div class=vb id=vb></div>`;v.className="on";document.body.style.overflow="hidden";history.pushState({v:1},"");
+const b=$("vb"),t=f.type||"";
+if(t.startsWith("image/"))b.innerHTML=`<img src="${url}" style="width:100%;border-radius:14px">`;
+else if(t=="application/pdf"||/\.pdf$/i.test(f.name))pdf(bl,b);
+else if(t.startsWith("text/"))bl.text().then(x=>{b.innerHTML=`<pre style="white-space:pre-wrap;margin:0;font:14px/1.5 system-ui">${esc(x)}</pre>`});
+else b.innerHTML='<p class=m style="padding:16px">This file type cannot be shown inside the app. Tap Download to open it.</p>'}
+const shut=()=>{const v=$("vw");if(v)v.className="";document.body.style.overflow=""};
+window.vx=()=>{if(history.state&&history.state.v)history.back();else shut()};
+addEventListener("popstate",shut);
+window.fo=async id=>{try{toast("Opening…");const d=await getDoc(doc(db,"files",id));if(!d.exists())return toast("File not found.");const f=d.data(),bl=await(await fetch(f.data)).blob();view(f,bl,URL.createObjectURL(bl))}catch(e){toast("Could not open the file.")}};
+
+/* Help and feedback */
+window.hlp=who=>{sheet(`<div class=h1 style="font-size:22px">Help and feedback</div><p class=m style="margin:4px 0 12px">Your message goes to the admin who runs this app.</p><div>${["Locked out","Complaint","Suggestion","Other"].map(t=>`<button class="bt sm ${t==FT?"p":""}" data-t="${t}" onclick="fbt(this)">${t}</button>`).join("")}</div><input id=fw placeholder="Your name and roll number" value="${esc(who||"")}" maxlength=80><input id=fc placeholder="Phone or email so the admin can reply (optional)" maxlength=80><textarea id=fm rows=4 maxlength=600 placeholder="Tell us what happened or what you would like"></textarea><input id=fh tabindex=-1 autocomplete=off style="position:absolute;left:-9999px;width:1px;height:1px"><button class="bt p" style="width:100%;margin:8px 0 0" onclick="fbs()">Send</button><button class=bt style="width:100%;margin:8px 0 0" onclick="closeSheet()">Cancel</button>`)};
+window.fbt=b=>{FT=b.dataset.t;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("p",x==b))};
+window.fbs=async()=>{const t=$("fm").value.trim();if(!t)return toast("Write your message first.");if($("fh").value)return closeSheet();
+let last=0;try{last=+localStorage.getItem("fbt")||0}catch(e){}if(Date.now()-last<60000)return toast("Please wait a minute before sending another message.");
+try{await setDoc(doc(collection(db,"feedback")),{type:FT,who:$("fw").value.trim().slice(0,80),contact:$("fc").value.trim().slice(0,80),text:t.slice(0,600),at:serverTimestamp()});try{localStorage.setItem("fbt",Date.now())}catch(e){}closeSheet();toast("Sent. Your admin will see it.")}catch(e){toast("Could not send. Check your internet and try again.")}};
+async function inbox(box){const ib=box.querySelector(".ib");try{const q=await getDocs(collection(db,"feedback")),L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at?.toMillis?.()||0)-(a.at?.toMillis?.()||0)).slice(0,15);
+box.querySelector(".ih").textContent="Complaints and suggestions ("+q.size+")";
+ib.innerHTML=L.map(x=>{const w=wn(x.contact);return`<div class=r style="align-items:flex-start" id="f_${x.id}"><span><span class="tag w">${esc(x.type)}</span> <span class=m>${x.at?.toMillis?new Date(x.at.toMillis()).toLocaleDateString([],{day:"numeric",month:"short"}):""}</span><br>${esc(x.text)}<br><span class=m>${esc(x.who||"Anonymous")}${x.contact?" · "+esc(x.contact):""}</span></span><span style="text-align:right">${w.length>=10&&!String(x.contact).includes("@")?`<a class="bt sm" href="https://wa.me/${w}" target=_blank rel=noopener>Reply</a><br>`:""}${String(x.contact||"").includes("@")?`<a class="bt sm" href="mailto:${esc(x.contact)}">Email</a><br>`:""}<button class="bt sm" onclick="fbd('${x.id}')">Done</button></span></div>`}).join("")||"<p class=m>No messages yet.</p>"}
+catch(e){ib.innerHTML="<p class=m>Could not load. Check that the new rules are published.</p>"}}
+window.fbd=async id=>{try{await deleteDoc(doc(db,"feedback",id));const e=$("f_"+id);if(e)e.remove();toast("Marked done")}catch(e){toast("Could not delete.")}};
+
+function inject(){const lm=$("lm");
+if(lm&&!$("hp")){const c=document.createElement("div"),w=wn(CC.cwa);c.id="hp";c.className="card rs";c.innerHTML=`<p class=m>Locked out, found a problem, or have an idea?</p><button class="bt p" style="width:100%;margin:8px 0 0" onclick="hlp()">Help and feedback</button>${CC.cname?`<p class=m style="margin-top:12px">This app is run by <b style="color:var(--tx)">${esc(CC.cname)}</b></p>`:""}${w.length>=10?`<a class=bt style="display:block;margin:8px 0 0" href="https://wa.me/${w}" target=_blank rel=noopener>Message on WhatsApp</a>`:""}`;lm.closest(".card").after(c)}
+const ac=[...A.querySelectorAll(".sh2")].find(e=>e.textContent=="Account recovery");
+if(ac&&!$("hp2")){const n=A.querySelector(".h1"),r=n&&n.nextElementSibling,who=n?n.textContent+(r?" ("+r.textContent.split("·")[0].replace("Roll no.","").trim()+")":""):"",f=document.createElement("div");f.innerHTML=`<div class=sh2>Help and feedback</div><div id=hp2 class="card rs"><p class=m>Locked out, found a problem, or have an idea? Tell your admin.</p><button class="bt p" style="width:100%;margin:8px 0 0" data-w="${esc(who)}" onclick="hlp(this.dataset.w)">Send a message</button></div>`;ac.before(...Array.from(f.childNodes))}
+const pg=A.querySelector(".pg");
+if(pg&&A.textContent.includes("Quick tools")&&!$("ib0")){const b=document.createElement("div");b.id="ib0";b.innerHTML='<div class="sh2 ih">Complaints and suggestions</div><div class="card rs ib"><p class=m>Loading…</p></div>';pg.append(b);inbox(b)}
+const sb=[...A.querySelectorAll("button")].find(e=>e.textContent=="Save settings");
+if(sb&&!$("cs0")){const f=document.createElement("div");f.id="cs0";f.innerHTML=`<div class=sh2>Contact on the login page</div><div class="card rs"><p class=m>Students who are locked out will see who runs the app.</p><input placeholder="Your name (optional)" value="${esc(window.CFD.cname||"")}" oninput="CFD.cname=this.value"><input placeholder="WhatsApp number (optional)" inputmode=numeric value="${esc(window.CFD.cwa||"")}" oninput="CFD.cwa=this.value"><p class=m style="margin-top:6px">Anyone who opens the app link can see this. Leave a box empty to hide it.</p></div>`;sb.before(f)}
+A.querySelectorAll("p.m").forEach(p=>{if(p.textContent.startsWith("Attach a file")&&!p.dataset.h){p.dataset.h=1;p.textContent="Attach a file (optional, under 650 KB). PDFs and images open inside the app."}})}
+new MutationObserver(inject).observe(A,{childList:true});inject();
+getDoc(doc(db,"config","app")).then(d=>{if(d.exists()){CC.cname=String(d.data().cname||"").trim();CC.cwa=String(d.data().cwa||"")}}).catch(()=>{}).finally(()=>{const h=$("hp");if(h)h.remove();inject()});
+</script>
