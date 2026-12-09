@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Section C</title>
+<style>
+:root{--bg:#0b0d14;--sf:#141826;--s1:#06070b;--s2:#1f2437;--tx:#eef0f8;--mu:#8e94ad;--ac:#8b5cf6;--ok:#34d399;--bad:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+p{margin:0}
+body{margin:0;min-height:100vh;color:var(--tx);background:var(--bg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(520px 420px at 85% -5%,color-mix(in srgb,var(--ac) 28%,transparent),transparent),radial-gradient(480px 420px at -10% 60%,#1d4ed833,transparent),radial-gradient(420px 420px at 90% 105%,#be123c24,transparent)}
+#cc{position:fixed;inset:0;z-index:-2;display:grid;place-items:center;perspective:900px;pointer-events:none}
+#cc b{font:900 min(86vw,520px)/1 system-ui;background:linear-gradient(135deg,var(--ac),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.09;filter:blur(2px);animation:sp 24s linear infinite}
+@keyframes sp{to{transform:rotateY(360deg)}}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 124px}
+.gl{background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);border-radius:28px}
+.rs{background:var(--sf);box-shadow:7px 7px 16px var(--s1),-5px -5px 14px var(--s2);border-radius:24px}
+.card{padding:16px;margin:0 0 14px;animation:up .5s both}
+.h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sh2{margin:22px 2px 10px;font-size:18px;font-weight:700}
+.m{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+input,textarea,select{display:block;width:100%;margin:5px 0;padding:12px 14px;border:0;border-radius:16px;background:var(--sf);color:inherit;font:inherit;outline:0;box-shadow:inset 4px 4px 9px var(--s1),inset -3px -3px 8px var(--s2)}
+input:focus,textarea:focus,select:focus{box-shadow:inset 4px 4px 9px var(--s1),inset -3px -3px 8px var(--s2),0 0 0 2px color-mix(in srgb,var(--ac) 65%,transparent)}
+input[type=file]{font-size:13px;color:var(--mu)}
+select option{color:#000}
+input[type=checkbox]{accent-color:var(--ac)}
+.bt{display:inline-block;margin:4px 6px 4px 0;padding:10px 16px;border:0;border-radius:16px;background:var(--sf);color:var(--tx);font:inherit;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;box-shadow:5px 5px 11px var(--s1),-4px -4px 10px var(--s2);transition:transform .15s,box-shadow .15s}
+.bt:active{transform:scale(.97);box-shadow:inset 3px 3px 7px var(--s1),inset -2px -2px 6px var(--s2)}
+.bt.p{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#000));color:#fff}
+.bt.sm{padding:7px 11px;border-radius:13px;font-size:12px;line-height:1.3;margin:3px 5px 3px 0}
+.bt.pr{color:var(--ok)}.bt.ab{color:var(--bad)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.r:first-child{border-top:0}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.w{background:rgba(255,255,255,.07);color:var(--mu)}.tag.b{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.bar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;box-shadow:inset 2px 2px 5px var(--s1),inset -2px -2px 4px var(--s2)}.bar i{display:block;height:100%;border-radius:6px}
+.n{display:flex;gap:12px;align-items:flex-start}.n p+p{margin-top:2px}.n b{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),#60a5fa)}
+.hero{display:flex;align-items:center;gap:18px;animation:up .5s both,fl 7s 1s ease-in-out infinite}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}details:first-child{border-top:0}summary{cursor:pointer;font-weight:600}
+#tb{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:492px;margin:0 auto;display:flex;padding:7px 6px;border-radius:32px;z-index:20}
+.tab{flex:1;display:grid;justify-items:center;gap:1px;padding:2px 0;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;cursor:pointer}
+.tab i{position:relative;display:grid;place-items:center;width:44px;height:34px;border-radius:15px}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--tx)}.tab.on i{color:var(--ac);box-shadow:inset 3px 3px 7px var(--s1),inset -2px -2px 6px var(--s2)}
+.bdg{position:absolute;top:-3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f43f5e;color:#fff;font:700 11px/18px system-ui;text-align:center;text-decoration:none;box-shadow:0 0 0 2px #141826;animation:pop .35s both}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+#sh{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;background:rgba(3,4,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#sh.on{display:flex}
+#sh>div{width:100%;max-width:520px;margin:0 auto;padding:22px 18px calc(26px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(20,24,38,.96);border:1px solid rgba(255,255,255,.09);animation:sl .3s both}
+#ts{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);padding:10px 18px;border-radius:20px;z-index:60;opacity:0;pointer-events:none;transition:.25s;background:rgba(20,24,38,.95);max-width:90vw;text-align:center;font-size:14px}#ts.on{opacity:1;transform:translate(-50%,0)}
+#vw{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#0b0d14}#vw.on{display:flex}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}.vh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.vh span{display:flex;flex:none}
+.vb{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}.vb canvas{display:block;width:100%;margin:0 0 10px;border-radius:10px;background:#fff}
+#slp{position:fixed;inset:0;z-index:80;display:none;overflow:auto;background:#fff;color:#111;padding:16px}#slp.on{display:block}
+#slp .bar{display:flex;gap:8px;margin-bottom:12px;height:auto;background:none;box-shadow:none;overflow:visible}#slp .bar button{padding:10px 16px;border:0;border-radius:12px;background:#6d28d9;color:#fff;font:600 15px system-ui}
+#slp .gr{display:grid;grid-template-columns:1fr 1fr}#slp .sl{border:1px dashed #888;padding:14px;height:62mm;overflow:hidden;font:14px/1.45 system-ui;break-inside:avoid}#slp .sl b{font-size:17px}#slp .cd{font:700 22px/1.3 ui-monospace,monospace;letter-spacing:.12em;margin:6px 0}
+@media print{body>*:not(#slp){display:none!important}#slp{position:static;padding:0}#slp .bar{display:none}}
+#wl{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;text-align:center;animation:wo .6s 2.3s forwards}
+#wl p{color:var(--mu);letter-spacing:.32em;text-transform:uppercase;font-size:12px;animation:up .9s both}
+#wl h1{font-size:52px;margin:8px 0;font-weight:800;background:linear-gradient(90deg,var(--ac),#60a5fa,#f0abfc,var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s .3s both,sh 2.4s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sh{to{background-position:200% center}}
+@keyframes wo{to{opacity:0;visibility:hidden}}
+@keyframes sl{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fl{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#cc b,.hero{animation:none}#wl{animation-delay:.5s;animation-duration:.01s}}
+</style></head><body>
+<div id="cc"><b>C</b></div>
+<div id="wl"><div><p>Welcome</p><h1 id="wn">Section C</h1></div></div>
+<main id="app"></main>
+<div id="sh" onclick="if(event.target==this)closeSheet()"><div></div></div>
+<div id="ts" class="gl"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,deleteUser,sendPasswordResetEmail,verifyBeforeUpdateEmail}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,Timestamp,getCountFromServer}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCsqgzLUX7qL1_mYbK2tLPSC8J_HZFS5Ro",authDomain:"mba-attendance-abe5e.firebaseapp.com",projectId:"mba-attendance-abe5e",storageBucket:"mba-attendance-abe5e.firebasestorage.app",messagingSenderId:"729089577505",appId:"1:729089577505:web:bcb1be38c7b86a25b4c960"});
+const auth=getAuth(app),db=getFirestore(app),A=document.getElementById("app"),$=i=>document.getElementById(i),val=i=>$(i).value;
+const norm=s=>s.trim().toLowerCase().replace(/[^a-z0-9]/g,""),synth=s=>norm(s)+"@mba.example.com";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lnk=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target=_blank rel=noopener style="color:var(--ac)">$1</a>').replace(/\n/g,"<br>");
+const safe=u=>/^https?:\/\//i.test(u||"")?esc(u):"#",fixUrl=u=>{u=(u||"").trim();return u?(/^https?:\/\//i.test(u)?u:"https://"+u):""};
+const wn=d=>{d=String(d||"").replace(/\D/g,"");return d.length==10?"91"+d:d};
+const fmt=t=>new Date(t).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const dd=t=>new Date(t).toLocaleDateString([],{day:"numeric",month:"short"}),hm=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const pct=(a,n)=>n?Math.round(100*a/n):0,T=d=>d.at?.toMillis?.()||0,hd=t=>`<div class=sh2>${t}</div>`;
+const gen=()=>{const al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";return[...crypto.getRandomValues(new Uint8Array(10))].map(x=>al[x%32]).join("")};
+const ring=o=>`<svg width=112 height=112 viewBox="0 0 120 120" style="flex:none"><circle cx=60 cy=60 r=52 fill=none stroke="rgba(255,255,255,.08)" stroke-width=10 /><circle cx=60 cy=60 r=52 fill=none style="stroke:${o<75?"var(--bad)":"var(--ac)"}" stroke-width=10 stroke-linecap=round stroke-dasharray=326.7 stroke-dashoffset=${326.7*(1-o/100)} transform="rotate(-90 60 60)"/><text x=60 y=68 text-anchor=middle fill=#fff font-size=26 font-weight=700>${o}%</text></svg>`;
+const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10",grid:"M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z",book:"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z",bell:"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9 M13.73 21a2 2 0 0 1-3.46 0",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",cal:"M3 4h18v18H3z M16 2v4 M8 2v4 M3 10h18",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8",set:"M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6"};
+const ST=[["home","Home","home"],["subj","Subjects","grid"],["syl","Syllabus","book"],["news","Notices","bell"],["me","Profile","user"]],AT=[["ov","Overview","home"],["cl","Classes","cal"],["st","Students","users"],["ct","Content","file"],["se","Settings","set"]];
+const nav=(L,c,bd)=>`<nav id=tb class=gl>${L.map(([k,l,i])=>`<button class="tab ${k==c?"on":""}" onclick="go('${k}')"><i><svg viewBox="0 0 24 24"><path d="${IC[i]}"/></svg>${bd&&bd[k]?`<s class=bdg>${bd[k]>9?"9+":bd[k]}</s>`:""}</i>${l}</button>`).join("")}</nav>`;
+const J=[["Tech","Why do programmers prefer dark mode? Because light attracts bugs."],["Tech","I would tell you a UDP joke, but you might not get it."],["Tech","There are 10 kinds of people: those who understand binary and those who don't."],["Food","I'm on a seafood diet. I see food and I eat it."],["Food","Why did the cookie go to the doctor? It felt crummy."],["Food","What do you call cheese that isn't yours? Nacho cheese."],["School","Why was the math book sad? It had too many problems."],["School","What is a teacher's favourite nation? Expla-nation."],["School","Why did the student eat his homework? The teacher said it was a piece of cake."],["Cricket","Why is cricket such a cool sport? It has lots of fans."],["Cricket","Why did the batsman bring a pencil? In case he needed to draw a duck."],["Movies","Why did the actor fall through the floor? It was just a stage."],["Movies","I watched a documentary about clocks. It was about time."],["Dad","I only know 25 letters of the alphabet. I don't know y."],["Dad","Why did the scarecrow win an award? He was outstanding in his field."],["Dad","I used to hate facial hair, but then it grew on me."],["Life","I'm not lazy, I'm on energy-saving mode."],["Life","I'm reading a book about anti-gravity. It's impossible to put down."],["Life","Monday called. I let it go to voicemail."]].map(([g,t])=>({g,t}));
+const GEN=[...new Set(J.map(x=>x.g))],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ORD=[1,2,3,4,5,6,0],WIN=5*864e5;
+const CD={name:"Section C",tag:"Mark it. Track it. Stay above 75%.",home:"",accent:"#8b5cf6",showC:true,showJoke:true,showWelcome:true,order:["notes","ring","today","joke"],cname:"",cwa:"",ctg:""};
+let CF={...CD},U=null,D={},tab="home",ADM=false,joining=false,TT={},TD=1,LT="in",Q="",EA="",ip=null,tmr,PC={},PCt=0,FBt=0,hidT=0,FT="Locked out";
+window.ED={};window.CFD={...CD};
+const ord=()=>{const o=(CF.order||[]).filter(k=>CD.order.includes(k));CD.order.forEach(k=>o.includes(k)||o.push(k));return o};
+function applyCfg(){document.documentElement.style.setProperty("--ac",CF.accent);$("cc").style.display=CF.showC?"":"none";document.title=CF.name;$("wn").textContent=CF.name;if(!CF.showWelcome)$("wl").style.display="none"}
+async function loadCfg(){try{const d=await getDoc(doc(db,"config","app"));if(d.exists())CF={...CD,...d.data()}}catch(e){}applyCfg()}
+const busy=e=>/resource-exhausted|quota/i.test(String((e&&e.code)||"")+String((e&&e.message)||""));
+const fm=e=>busy(e)?"The app is very busy right now. Please try again in a few minutes.":String((e&&e.message)||e).replace("Firebase: ","").slice(0,130);
+window.toast=m=>{const e=$("ts");e.textContent=m;e.className="gl on";clearTimeout(tmr);tmr=setTimeout(()=>{e.className="gl"},2600)};
+window.sheet=h=>{$("sh").firstElementChild.innerHTML=h;$("sh").className="on"};window.closeSheet=()=>{$("sh").className=""};
+const wrap=f=>async(...a)=>{try{return await f(...a)}catch(e){toast(fm(e))}};
+const say=t=>{const e=$("lm");e?e.textContent=t:toast(t)};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e});
+window.inst=()=>{if(ip){ip.prompt();ip=null}else sheet(`<div class=h1 style="font-size:22px">Add to Home Screen</div><p class=m style="margin:8px 0 14px">This puts ${esc(CF.name)} on your home screen like an app.</p><p><b>Android (Chrome):</b> tap the three dots, then Add to Home screen.</p><p style="margin-top:8px"><b>iPhone (Safari):</b> tap Share, then Add to Home Screen.</p><button class="bt p" style="width:100%;margin-top:16px" onclick="closeSheet()">Got it</button>`)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hidT=Date.now();else if(hidT&&Date.now()-hidT>600000&&U&&!ADM)location.reload()});
+
+/* Help and feedback */
+window.hlp=who=>{sheet(`<div class=h1 style="font-size:22px">Help and feedback</div><p class=m style="margin:4px 0 12px">Your message goes to the admin who runs this app.</p><div>${["Locked out","Complaint","Suggestion","Other"].map(t=>`<button class="bt sm ${t==FT?"p":""}" data-t="${t}" onclick="fbt(this)">${t}</button>`).join("")}</div><input id=fw placeholder="Your name and roll number" value="${esc(who||"")}" maxlength=80><input id=fc placeholder="Phone or email so the admin can reply (optional)" maxlength=80><textarea id=fm rows=4 maxlength=600 placeholder="Tell us what happened or what you would like"></textarea><input id=fh tabindex=-1 autocomplete=off style="position:absolute;left:-9999px;width:1px;height:1px"><button class="bt p" style="width:100%;margin:8px 0 0" onclick="fbs()">Send</button><button class=bt style="width:100%;margin:8px 0 0" onclick="closeSheet()">Cancel</button>`)};
+window.fbt=b=>{FT=b.dataset.t;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("p",x==b))};
+window.fbs=async()=>{const t=$("fm").value.trim();if(!t)return toast("Write your message first.");if($("fh").value)return closeSheet();
+let last=0;try{last=+localStorage.getItem("fbt")||0}catch(e){}if(Date.now()-last<60000)return toast("Please wait a minute before sending another message.");
+try{await setDoc(doc(collection(db,"feedback")),{type:FT,who:$("fw").value.trim().slice(0,80),contact:$("fc").value.trim().slice(0,80),text:t.slice(0,600),at:serverTimestamp()});try{localStorage.setItem("fbt",Date.now())}catch(e){}closeSheet();toast("Sent. Your admin will see it.")}catch(e){toast(busy(e)?fm(e):"Could not send. Check your internet and try again.")}};
+
+/* In-app file viewer */
+const PJ="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const lib=()=>window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=PJ;s.onload=ok;s.onerror=no;document.head.append(s)});
+async function pdf(bl,b){b.innerHTML='<p class=m style="padding:16px">Opening…</p>';
+try{await lib();const g=window.pdfjsLib;g.GlobalWorkerOptions.workerSrc=window.__pw||PW;const p=await g.getDocument({data:new Uint8Array(await bl.arrayBuffer())}).promise;b.innerHTML="";const w=b.clientWidth-24,dpr=Math.min(devicePixelRatio||1,2);
+for(let i=1;i<=Math.min(p.numPages,60);i++){const pg=await p.getPage(i),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/v0.width*dpr}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;b.append(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
+if(p.numPages>60)b.insertAdjacentHTML("beforeend","<p class=m>Only the first 60 pages are shown here. Use Download for the rest.</p>")}
+catch(e){b.innerHTML='<p class=m style="padding:16px">This PDF could not be shown here. Tap Download to open it.</p>'}}
+function view(f,bl,url){let v=$("vw");if(!v){v=document.createElement("div");v.id="vw";document.body.append(v)}
+v.innerHTML=`<div class=vh><b>${esc(f.name)}</b><span><a class="bt sm" href="${url}" download="${esc(f.name)}">Download</a><button class="bt sm p" onclick="vx()">Close</button></span></div><div class=vb id=vb></div>`;v.className="on";document.body.style.overflow="hidden";history.pushState({v:1},"");
+const b=$("vb"),t=f.type||"";
+if(t.startsWith("image/"))b.innerHTML=`<img src="${url}" style="width:100%;border-radius:14px">`;
+else if(t=="application/pdf"||/\.pdf$/i.test(f.name))pdf(bl,b);
+else if(t.startsWith("text/"))bl.text().then(x=>{b.innerHTML=`<pre style="white-space:pre-wrap;margin:0;font:14px/1.5 system-ui">${esc(x)}</pre>`});
+else b.innerHTML='<p class=m style="padding:16px">This file type cannot be shown inside the app. Tap Download to open it.</p>'}
+const shut=()=>{const v=$("vw");if(v)v.className="";document.body.style.overflow=""};
+window.vx=()=>{if(history.state&&history.state.v)history.back();else shut()};
+addEventListener("popstate",shut);
+window.fo=async id=>{try{toast("Opening…");const d=await getDoc(doc(db,"files",id));if(!d.exists())return toast("File not found.");const f=d.data(),bl=await(await fetch(f.data)).blob();view(f,bl,URL.createObjectURL(bl))}catch(e){toast("Could not open the file.")}};
+
+function loginView(m=""){const w=wn(CF.cwa),tg=String(CF.ctg||"").replace(/^@/,"").replace(/[^A-Za-z0-9_]/g,"");
+A.innerHTML=`<div style="text-align:center;margin:28px 0 22px"><div class=rs style="width:78px;height:78px;margin:0 auto 14px;display:grid;place-items:center;border-radius:26px;font-size:38px;font-weight:900;color:var(--ac)">C</div><div class=h1>${esc(CF.name)}</div><p class=m style="margin-top:4px">${esc(CF.tag)}</p></div>
+<div class="gl card"><div class=g2 style="margin-bottom:10px"><button class="bt ${LT=="in"?"p":""}" style="margin:0" onclick="lt('in')">Log in</button><button class="bt ${LT=="join"?"p":""}" style="margin:0" onclick="lt('join')">First time</button></div>
+${LT=="in"?`<input id=u placeholder="Roll number or email" autocapitalize=off autocomplete=username><input id=p type=password placeholder="Password" autocomplete=current-password><button class="bt p" style="width:100%;margin-top:8px" onclick="login()">Log in</button><button class=bt style="width:100%;margin-top:6px" onclick="forgot()">Forgot password</button>`:`<p class=m>Enter the roll number and secret code your admin gave you, then choose a password.</p><input id=jr placeholder="Roll number"><input id=jc placeholder="Secret code" autocapitalize=characters><input id=jp type=password placeholder="Choose a password (6+ characters)" autocomplete=new-password><button class="bt p" style="width:100%;margin-top:8px" onclick="join()">Join</button>`}
+<p id=lm class="m bad" style="margin-top:10px">${esc(m)}</p></div>
+<div class="card rs"><p class=m>Locked out, found a problem, or have an idea?</p><button class="bt p" style="width:100%;margin:8px 0 0" onclick="hlp()">Help and feedback</button>${CF.cname?`<p class=m style="margin-top:12px">This app is run by <b style="color:var(--tx)">${esc(CF.cname)}</b></p>`:""}${w.length>=10?`<a class=bt style="display:block;margin:8px 0 0" href="https://wa.me/${w}" target=_blank rel=noopener>Message on WhatsApp</a>`:""}${tg?`<a class=bt style="display:block;margin:8px 0 0" href="https://t.me/${tg}" target=_blank rel=noopener>Message on Telegram</a>`:""}</div>`}
+window.lt=t=>{LT=t;loginView()};
+window.login=async()=>{const u=val("u").trim();if(!u||!val("p"))return say("Enter your roll number and password.");try{await signInWithEmailAndPassword(auth,u.includes("@")?u:synth(u),val("p"))}catch(e){say("Wrong roll number or password.")}};
+window.forgot=async()=>{const u=val("u").trim();if(!u.includes("@"))return say("Password reset by email works only after you add an email in your profile. Otherwise ask your admin for a new code.");try{await sendPasswordResetEmail(auth,u);say("Reset link sent. Check your inbox and Spam.")}catch(e){say("Could not send. Check the email address.")}};
+window.join=async()=>{const r=norm(val("jr")),c=val("jc").trim().toUpperCase(),p=val("jp");
+if(!r||!c||p.length<6)return say("Fill all three fields. The password needs 6 or more characters.");
+joining=true;let cu,fresh=false;
+try{try{cu=(await createUserWithEmailAndPassword(auth,synth(r),p)).user;fresh=true}catch(e){if(e.code!="auth/email-already-in-use")throw e;cu=(await signInWithEmailAndPassword(auth,synth(r),p)).user}
+await updateDoc(doc(db,"students",r),{uid:cu.uid,claim:c});joining=false;route(cu)}
+catch(e){joining=false;if(cu&&fresh)await deleteUser(cu).catch(()=>{});await signOut(auth).catch(()=>{});loginView(e&&e.code=="auth/too-many-requests"?"Too many attempts from this network. Please wait a few minutes or use mobile data.":"That roll number or code did not work, or this roll number has already joined. Check and try again, or ask your admin.")}};
+window.out=()=>signOut(auth);
+window.go=t=>{tab=t;if(t=="se")CFD={...CF,order:ord()};
+if(ADM){renderA();if(t=="ov"||t=="st")loadPC().then(c=>{if(c&&tab==t)renderA()});if(t=="ov"&&Date.now()-FBt>60000)loadFB().then(()=>{if(tab=="ov")renderA()})}else renderS();scrollTo(0,0)};
+
+async function route(u){if(!u){ADM=false;U=null;return loginView()}A.innerHTML=`<p class=m style="text-align:center;margin-top:40vh">Loading…</p>`;
+try{if((await getDoc(doc(db,"admins",u.uid))).exists()){ADM=true;tab="ov";D={R:[],CAL:[],NT:[],SY:[],EM:new Set(),FB:[]};PC={};PCt=0;FBt=0;await loadA();renderA();loadPC().then(()=>{if(tab=="ov")renderA()});loadFB().then(()=>{if(tab=="ov")renderA()});return}
+ADM=false;const s=await getDocs(query(collection(db,"students"),where("uid","==",u.uid)));
+if(s.empty)return A.innerHTML=`<div class="card rs">Your login is not linked to a student yet. Ask your admin.</div><button class=bt onclick="out()">Log out</button>`;
+U={...s.docs[0].data(),uid:u.uid,id:s.docs[0].id};tab="home";await loadS();renderS()}
+catch(e){A.innerHTML=`<div class="card rs">${esc(busy(e)?fm(e):"Something went wrong: "+e.message)}</div><button class="bt p" onclick="location.reload()">Try again</button><button class=bt onclick="out()">Log out</button>`}}
+onAuthStateChanged(auth,u=>{if(!joining)route(u)});loadCfg();
+
+/* ---------- Student ---------- */
+const calItems=d=>(d.exists()?d.data().items||[]:[]).map(x=>({id:x.i,subject:x.s,teacher:x.h||"",t:x.t})).sort((a,b)=>a.t-b.t);
+const gd=r=>getDoc(r).catch(()=>({exists:()=>false}));
+async function loadS(){const now=Date.now(),u=U.uid,G=(c,...w)=>getDocs(query(collection(db,c),...w));
+const[cal,nt,sy,ma,mn,mr]=await Promise.all([getDoc(doc(db,"calendar","main")),G("notices",orderBy("at","desc"),limit(10)),G("syllabus"),gd(doc(db,"msgs","all")),gd(doc(db,"msgs","n_"+u)),gd(doc(db,"msgs","r_"+u))]);
+const all=calItems(cal),ids=all.filter(x=>x.t<=now&&now-x.t<WIN).map(x=>x.id),subs=[...new Set(all.filter(x=>x.t<=now).map(x=>x.subject))],got=new Set(),cnt={},jobs=[];
+jobs.push((async()=>{try{await Promise.all(Array.from({length:Math.ceil(ids.length/30)},(_,i)=>G("marks",where("uid","==",u),where("sid","in",ids.slice(i*30,i*30+30))).then(q=>q.docs.forEach(d=>got.add(d.data().sid)))))}catch(e){if(busy(e))throw e;await Promise.all(ids.map(id=>gd(doc(db,"marks",id+"_"+U.id)).then(d=>{if(d.exists())got.add(id)})))}})());
+subs.forEach(s=>jobs.push(getCountFromServer(query(collection(db,"marks"),where("uid","==",u),where("subject","==",s))).then(r=>{cnt[s]=r.data().count})));
+await Promise.all(jobs);
+D={all,got,cnt,msgs:[ma,mn,mr].filter(d=>d.exists()).map(d=>d.data()).sort((a,b)=>T(b)-T(a)),news:nt.docs.map(d=>({id:d.id,...d.data()})),syl:sy.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.subject.localeCompare(b.subject))}}
+function stats(){const now=Date.now(),past=D.all.filter(x=>x.t<=now),sub={};
+past.forEach(x=>{const o=sub[x.subject]??={a:0,n:0,th:"",l:[]};o.n++;if(x.teacher)o.th=x.teacher;if(now-x.t<WIN)o.l.push(x)});
+let att=0;Object.entries(sub).forEach(([k,o])=>{o.a=Math.min(o.n,D.cnt[k]||0);att+=o.a});
+const win=past.filter(x=>now-x.t<WIN);let st=0;for(let i=win.length-1;i>=0&&D.got.has(win[i].id);i--)st++;
+return{now,past,sub,att,st,o:pct(att,past.length),pend:win.filter(x=>!D.got.has(x.id)).length,today:D.all.filter(x=>new Date(x.t).toDateString()==new Date().toDateString())}}
+const trow=(x,now)=>{const on=D.got.has(x.id);return`<div class=r onclick="dsh('${x.id}')" style="cursor:pointer"><span>${esc(x.subject)}<br><span class=m>${x.teacher?esc(x.teacher)+" · ":""}${hm(x.t)}</span></span>${on?'<span class=tag>Present</span>':x.t>now?'<span class="tag w">Upcoming</span>':'<span class="tag b">Mark present</span>'}</div>`};
+const att_=x=>`${x.link?`<a class="bt sm" href="${safe(x.link)}" target=_blank rel=noopener>Open link</a>`:""}${x.fileId?`<button class="bt sm" onclick="fo('${x.fileId}')">${esc(x.fileName||"File")}</button>`:""}`;
+const S_={
+home(){const s=stats(),hr=new Date().getHours(),gr=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening",dj=J[Math.floor(Date.now()/864e5)%J.length];
+const B={notes:()=>`${s.pend?`<div class="gl card n"><b>!</b><div><p class=m>Heads up</p><p>You have ${s.pend} unmarked class${s.pend>1?"es":""} from the last 5 days. Open Subjects to fix it.</p></div></div>`:""}${CF.home?`<div class="gl card n"><b>★</b><div><p class=m>From your admin</p><p>${lnk(CF.home)}</p></div></div>`:""}${D.msgs.slice(0,2).map(x=>`<div class="gl card n"><b>✦</b><div><p class=m>A note for you</p><p>${esc(x.text)}</p></div></div>`).join("")}`,
+ring:()=>`<div class="gl card hero">${ring(s.o)}<div><p style="font-size:18px;font-weight:700">${s.att} of ${s.past.length} classes</p><p class=m style="margin:2px 0 8px">${s.o<75?"Below the 75% mark":"Above the 75% mark"}</p>${s.st>1?`<span class=tag>${s.st} in a row</span>`:""}</div></div>`,
+today:()=>`${hd("Today")}<div class="card rs">${s.today.map(x=>trow(x,s.now)).join("")||"<p class=m>No classes today.</p>"}</div>`,
+joke:()=>CF.showJoke?`${hd("Joke corner")}<div class="card rs"><p class=m>A joke from Claude · <span id=jg>${dj.g}</span></p><p id=jt style="font-size:17px;margin:6px 0 12px">${esc(dj.t)}</p>${GEN.map(g=>`<button class="bt sm" onclick="jk('${g}')">${g}</button>`).join("")}<button class="bt sm p" onclick="jk()">Surprise me</button></div>`:""};
+return`<p class=m>${gr}</p><div class=h1>${esc(U.name.split(" ")[0])}</div><p class=m style="margin-bottom:14px">Roll no. ${esc(U.roll)}</p>${ord().map(k=>B[k]()).join("")}`},
+subj(){const s=stats();return`<div class=h1>Subjects</div><p class=m style="margin:4px 0 14px">Tap a day to mark it Present or Absent. You can change the last 5 days.</p>
+${Object.entries(s.sub).map(([k,v])=>{const p=pct(v.a,v.n);return`<div class="card rs"><div style="display:flex;justify-content:space-between;align-items:center"><span><b>${esc(k)}</b><br><span class=m>${esc(v.th)}</span></span><span class="${p<75?"bad":"ok"}" style="font-size:24px;font-weight:700">${p}%</span></div><div class=bar style="margin:10px 0"><i style="width:${p}%;background:${p<75?"var(--bad)":"var(--ac)"}"></i></div>${v.l.slice(-5).map(x=>{const on=D.got.has(x.id);return`<button class="bt sm ${on?"pr":"ab"}" onclick="dsh('${x.id}')">${dd(x.t)}<br>${on?"Present":"Absent"}</button>`}).join("")||"<span class=m>No classes in the last 5 days.</span>"}</div>`}).join("")||"<div class='card rs'><p class=m>No classes have happened yet.</p></div>"}
+${hd("Missed so far")}<div class="card rs">${Object.entries(s.sub).map(([k,v])=>`<div class=r><span>${esc(k)}</span><span class=m>${v.n-v.a} of ${v.n} classes</span></div>`).join("")||"<p class=m>Nothing yet.</p>"}<p class=m style="margin-top:8px">Older than 5 days? Ask your admin to fix it.</p></div>`},
+syl(){return`<div class=h1>Syllabus</div><p class=m style="margin:4px 0 14px">Tap a subject to open it.</p><div class="card rs">${D.syl.map(x=>`<details><summary>${esc(x.subject)}</summary><div style="margin-top:8px"><p class=m>${lnk(x.text||"")}</p><div style="margin-top:8px">${att_(x)}</div></div></details>`).join("")||"<p class=m>Nothing added yet.</p>"}</div>`},
+news(){return`<div class=h1>Notices</div><p class=m style="margin:4px 0 14px">News and links from your admin.</p>${D.news.map(x=>`<div class="card rs"><p class=m>${T(x)?dd(T(x)):""}</p><p style="margin:2px 0 8px">${lnk(x.text||"")}</p>${att_(x)}</div>`).join("")||"<div class='card rs'><p class=m>No notices right now.</p></div>"}`},
+me(){const s=stats();return`<div style="text-align:center;margin:10px 0 18px"><div class=rs style="width:84px;height:84px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--ac)">${esc((U.name.trim()[0]||"?").toUpperCase())}</div><div class=h1>${esc(U.name)}</div><p class=m>Roll no. ${esc(U.roll)} · ${esc(CF.name)}</p></div>
+<div class=g2><div class="card rs"><p class=m>Attendance</p><div class=h1>${s.o}%</div></div><div class="card rs"><p class=m>Current streak</p><div class=h1>${s.st}</div></div></div>
+${hd("App")}<div class="card rs"><button class="bt p" style="width:100%;margin:0" onclick="inst()">Add to Home Screen</button><p class=m style="margin-top:8px">Opens full screen from your home screen, like an app.</p></div>
+${hd("Help and feedback")}<div class="card rs"><p class=m>Locked out, found a problem, or have an idea? Tell your admin.</p><button class="bt p" style="width:100%;margin:8px 0 0" onclick="hlp(${esc(JSON.stringify(U.name+" ("+U.roll+")"))})">Send a message</button></div>
+${hd("Account recovery")}<div class="card rs"><p class=m>Add an email so you can reset your password yourself. The link may land in Spam. If it never arrives, ask your admin for a new code.</p><input id=em type=email placeholder="you@example.com"><button class=bt style="width:100%;margin:6px 0 0" onclick="addEmail()">Send verification link</button><p class=m style="margin-top:8px">After you verify it, log in with that email and your password.</p></div>
+<button class=bt style="width:100%;margin:6px 0 0" onclick="out()">Log out</button>`}};
+const nkey=()=>"nseen_"+(U?U.uid:"x"),nseen=()=>{try{return +localStorage.getItem(nkey())||0}catch(e){return 0}};
+function renderS(){if(tab=="news"&&D.news.length){try{localStorage.setItem(nkey(),Math.max(...D.news.map(T)))}catch(e){}}
+const s=nseen()||Date.now()-7*864e5,n=tab=="news"?0:D.news.filter(x=>T(x)>s).length;A.innerHTML=`<div class=pg>${S_[tab]()}</div>${nav(ST,tab,{news:n})}`}
+window.jk=g=>{const l=g?J.filter(x=>x.g==g):J,x=l[Math.floor(Math.random()*l.length)];$("jt").textContent=x.t;$("jg").textContent=x.g};
+window.dsh=id=>{const x=D.all.find(y=>y.id==id),on=D.got.has(id);if(!x)return;if(x.t>Date.now())return toast("This class has not started yet.");if(Date.now()-x.t>=WIN)return toast("Older than 5 days. Ask your admin to change it.");
+sheet(`<p class=m>${esc(x.subject)}${x.teacher?" · "+esc(x.teacher):""}</p><div class=h1 style="font-size:22px;margin:2px 0 16px">${fmt(x.t)}</div><div class=g2><button class="bt ${on?"p":""}" style="margin:0" onclick="setM('${id}',true)">Present</button><button class="bt ${on?"":"p"}" style="margin:0" onclick="setM('${id}',false)">Absent</button></div><p class=m style="margin-top:12px">You can change this for 5 days after the class.</p>`)};
+window.setM=wrap(async(sid,on)=>{closeSheet();if(on===D.got.has(sid))return;const x=D.all.find(y=>y.id==sid),r=doc(db,"marks",sid+"_"+U.id);
+try{on?await setDoc(r,{roll:U.id,uid:U.uid,sid,subject:x.subject,at:serverTimestamp()}):await deleteDoc(r)}catch(e){return toast(busy(e)?fm(e):"Could not change this. It may be older than 5 days.")}
+on?D.got.add(sid):D.got.delete(sid);D.cnt[x.subject]=Math.max(0,(D.cnt[x.subject]||0)+(on?1:-1));renderS();toast(on?"Marked present":"Marked absent")});
+window.addEmail=wrap(async()=>{const e=val("em").trim();if(!e.includes("@"))return toast("Enter a valid email.");try{await verifyBeforeUpdateEmail(auth.currentUser,e);toast("Link sent. Check your inbox and Spam.")}catch(x){toast(x.code=="auth/requires-recent-login"?"Log out, log in again, then retry.":"Could not send. Check the email.")}});
+
+/* ---------- Admin ---------- */
+const ttHTML=()=>`<div>${ORD.map(d=>`<button class="bt sm ${d==TD?"p":""}" onclick="ttDay(${d})">${DN[d]}</button>`).join("")}</div>${[...Array(8).keys()].map(i=>{const x=(TT[TD]||[])[i]||{};return`<div style="display:grid;grid-template-columns:132px 1fr;gap:6px"><input id=t${i} type=time value="${x.t||""}"><input id=s${i} placeholder="Subject ${i+1}" value="${esc(x.s||"")}"></div><input id=h${i} placeholder="Teacher" value="${esc(x.h||"")}" style="margin-bottom:12px">`}).join("")}`;
+function cap(){const r=[];for(let i=0;i<8;i++){if(!$("t"+i))return;r.push({t:val("t"+i),s:val("s"+i).trim(),h:val("h"+i).trim()})}TT[TD]=r}
+window.ttDay=d=>{cap();TD=d;$("tt").innerHTML=ttHTML()};
+window.cpDay=()=>{cap();const v=val("cp"),L=v=="wk"?[1,2,3,4,5]:[+v];L.forEach(d=>{if(d!=TD)TT[d]=(TT[TD]||[]).map(x=>({...x}))});toast("Copied. Tap Save timetable to keep it.")};
+window.saveTT=wrap(async()=>{cap();const b=writeBatch(db);for(let d=0;d<7;d++)b.set(doc(db,"timetable",""+d),{rows:(TT[d]||[]).filter(x=>x.s&&x.t)});await b.commit();toast("Timetable saved")});
+async function rebuildCal(){const q=await getDocs(query(collection(db,"sessions"),orderBy("startAt")));await setDoc(doc(db,"calendar","main"),{items:q.docs.map(d=>({i:d.id,s:d.data().subject,h:d.data().teacher||"",t:d.data().startAt.toMillis()})),at:serverTimestamp()});return q.size}
+window.applyTT=wrap(async()=>{cap();const s=val("ts"),e=val("te");if(!s||!e)return toast("Pick both semester dates.");
+const bf=$("bf").checked,nowD=new Date(),end=new Date(e+"T00:00");end.setDate(end.getDate()+1);
+const out=[];for(let d=new Date(s+"T00:00");d<end;d.setDate(d.getDate()+1))for(const x of(TT[d.getDay()]||[]).filter(x=>x.s&&x.t)){const[h,m]=x.t.split(":"),w=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+h,+m);if(w>nowD||bf)out.push({subject:x.s,teacher:x.h,startAt:Timestamp.fromDate(w)})}
+const old=await getDocs(query(collection(db,"sessions"),where("startAt",">",Timestamp.fromDate(nowD)),where("startAt","<",Timestamp.fromDate(end))));
+if(!confirm("Replace "+old.size+" upcoming classes with "+out.length+" new ones? Classes that already started, and their attendance, stay safe."))return;
+const ops=[...old.docs.map(x=>b=>b.delete(x.ref)),...out.map(x=>b=>b.set(doc(collection(db,"sessions")),x))];
+for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}await rebuildCal();await done(out.length+" classes created",["cal"])});
+
+async function loadA(parts){const all=!parts,P=new Set(parts||[]),G=c=>getDocs(collection(db,c)),X=[];
+if(all||P.has("st"))X.push(G("students").then(q=>{D.R=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))}));
+if(all||P.has("cal"))X.push(getDoc(doc(db,"calendar","main")).then(d=>{D.CAL=calItems(d)}));
+if(all||P.has("nt"))X.push(getDocs(query(collection(db,"notices"),orderBy("at","desc"),limit(10))).then(q=>{D.NT=q.docs.map(d=>({id:d.id,...d.data()}))}));
+if(all||P.has("sy"))X.push(G("syllabus").then(q=>{D.SY=q.docs.map(d=>({id:d.id,...d.data()}))}));
+if(all||P.has("tt"))X.push(G("timetable").then(q=>{TT={};q.docs.forEach(d=>{TT[+d.id]=d.data().rows||[]})}));
+await Promise.all(X)}
+const done=async(m,parts)=>{await loadA(parts);renderA();toast(m)};
+async function loadPC(force){if(!force&&Date.now()-PCt<120000)return false;await Promise.all(D.R.map(r=>getCountFromServer(query(collection(db,"marks"),where("roll","==",r.id))).then(c=>{PC[r.id]=c.data().count})));PCt=Date.now();return true}
+async function loadFB(){try{const q=await getDocs(query(collection(db,"feedback"),orderBy("at","desc"),limit(20)));D.FB=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){D.FB=null}FBt=Date.now()}
+const rep=()=>{const held=D.CAL.filter(x=>x.t<=Date.now()).length;return D.R.map(r=>{const a=Math.min(PC[r.id]??0,held);return{...r,a,n:held,p:pct(a,held),ok:PC[r.id]!==undefined}})};
+const slist=()=>{const q=Q.toLowerCase(),L=rep().filter(r=>!q||(r.name+" "+r.roll).toLowerCase().includes(q));return L.map(r=>`<div class=r style="align-items:flex-start"><span>${esc(r.name)}<br><span class=m>${esc(r.roll)} · ${r.ok?r.a+"/"+r.n+" · ":""}<span class="${r.p<75?"bad":"ok"}">${r.ok?r.p+"%":"…"}</span></span></span><span style="text-align:right">${r.uid?'<span class=tag>Joined</span>':`<span class=m>Code <b style="color:var(--tx)">${r.code}</b></span><br><button class="bt sm" onclick="wa('${r.id}')">WhatsApp</button>`}<br><button class="bt sm" onclick="newCode('${r.id}')">New code</button><button class="bt sm" onclick="delSt('${r.id}')">Remove</button></span></div>`).join("")||"<p class=m>No students found.</p>"};
+const AD={
+ov(){const r=rep(),j=r.filter(x=>x.uid).length,ok=r.filter(x=>x.ok),avg=ok.length?Math.round(ok.reduce((a,x)=>a+x.p,0)/ok.length):0,lo=ok.filter(x=>x.n&&x.p<75),td=D.CAL.filter(x=>new Date(x.t).toDateString()==new Date().toDateString()).length,fb=D.FB;
+return`<p class=m>Admin</p><div class=h1>${esc(CF.name)}</div>
+<div class=g2 style="margin:14px 0"><div class="card rs" style="margin:0"><p class=m>Joined</p><div class=h1>${j}/${r.length}</div></div><div class="card rs" style="margin:0"><p class=m>Average attendance</p><div class=h1>${ok.length?avg+"%":"…"}</div></div><div class="card rs" style="margin:0"><p class=m>Below 75%</p><div class="h1 ${lo.length?"bad":""}">${ok.length?lo.length:"…"}</div></div><div class="card rs" style="margin:0"><p class=m>Classes today</p><div class=h1>${td}</div></div></div>
+${hd("Quick tools")}<div class="card rs"><button class=bt onclick="remind()">Remind unmarked</button><button class=bt onclick="low()">Alert below 75%</button><button class=bt onclick="cc()">Copy join codes</button><button class=bt onclick="csv()">Download CSV</button></div>
+${hd("Below 75%")}<div class="card rs">${lo.map(x=>`<div class=r><span>${esc(x.name)}</span><span class=bad>${x.p}%</span></div>`).join("")||"<p class=m>"+(ok.length?"Everyone is above 75%.":"Loading…")+"</p>"}</div>
+${hd("Complaints and suggestions")}<div class="card rs">${fb===null?"<p class=m>Could not load. Check that the rules are published.</p>":fb.map(x=>{const w=wn(x.contact),em=String(x.contact||"").includes("@");return`<div class=r style="align-items:flex-start" id="f_${x.id}"><span><span class="tag w">${esc(x.type)}</span> <span class=m>${T(x)?dd(T(x)):""}</span><br>${esc(x.text)}<br><span class=m>${esc(x.who||"Anonymous")}${x.contact?" · "+esc(x.contact):""}</span></span><span style="text-align:right">${w.length>=10&&!em?`<a class="bt sm" href="https://wa.me/${w}" target=_blank rel=noopener>Reply</a><br>`:""}${em?`<a class="bt sm" href="mailto:${esc(x.contact)}">Email</a><br>`:""}<button class="bt sm" onclick="fbd('${x.id}')">Done</button></span></div>`}).join("")||"<p class=m>No messages yet.</p>"}</div>`},
+cl(){const now=Date.now(),up=D.CAL.filter(x=>x.t>now).slice(0,10),pa=D.CAL.filter(x=>x.t<=now).reverse().slice(0,10),row=x=>`<span>${esc(x.subject)}<br><span class=m>${x.teacher?esc(x.teacher)+" · ":""}${fmt(x.t)}</span></span>`;
+return`${hd("Weekly timetable")}<div class="card rs"><p class=m style="margin-bottom:8px">Pick a day, then fill time, subject and teacher. Leave unused rows empty.</p><div id=tt>${ttHTML()}</div>
+<div style="display:flex;gap:8px;align-items:center"><select id=cp><option value=wk>Copy to Mon to Fri</option>${ORD.map(d=>`<option value=${d}>Copy to ${DN[d]}</option>`).join("")}</select><button class=bt style="margin:0;white-space:nowrap" onclick="cpDay()">Copy</button></div>
+<button class="bt p" style="width:100%;margin:12px 0 0" onclick="saveTT()">Save timetable</button></div>
+${hd("Create classes")}<div class="card rs"><p class=m>Save the timetable first, then choose the semester dates.</p><div class=g2><div><p class=m>Starts</p><input id=ts type=date></div><div><p class=m>Ends</p><input id=te type=date></div></div><label class=m style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id=bf type=checkbox style="width:auto;margin:0">Also create classes that already happened (first time only)</label><button class="bt p" style="width:100%;margin:0" onclick="applyTT()">Create classes</button><p class=m style="margin-top:8px">Changed the timetable? Save it and run this again. Classes that already started are never touched.</p></div>
+${hd("Holiday")}<div class="card rs"><input id=cx type=date><button class=bt style="width:100%;margin:6px 0 0" onclick="cancelDay()">Cancel all classes that day and notify</button></div>
+${hd("Upcoming classes")}<div class="card rs">${up.map(x=>`<div class=r>${row(x)}<button class="bt sm" onclick="canc('${x.id}')">Cancel</button></div>`).join("")||"<p class=m>None yet.</p>"}</div>
+${hd("Recent classes")}<div class="card rs">${pa.map(x=>`<div class=r>${row(x)}<span><button class="bt sm" onclick="edit('${x.id}')">Attendance</button><button class="bt sm" onclick="delSes('${x.id}')">Delete</button></span></div>`).join("")||"<p class=m>None yet.</p>"}</div>`},
+st(){return`${hd("Add students")}<div class="card rs"><p class=m>One per line: roll number, then name. A roll number alone also works. You can paste straight from Excel.</p><textarea id=ta rows=4></textarea><button class="bt p" style="width:100%;margin:6px 0 0" onclick="addSt()">Add students</button></div>
+${hd("Code slips")}<div class="card rs"><p class=m>Make a printable sheet with one slip per student who has not joined yet. Hand the slips out in class, so you never need anyone's phone number.</p><button class="bt p" style="width:100%;margin:8px 0 0" onclick="slips()">Make code slips</button></div>
+${hd("Students")}<div class="card rs"><input placeholder="Search by name or roll number" value="${esc(Q)}" oninput="sq(this.value)"><div id=sl>${slist()}</div></div>`},
+ct(){const en=D.NT.find(x=>x.id==ED.n)||{},es=D.SY.find(x=>x.id==ED.s)||{},subs=[...new Set([...D.CAL.map(x=>x.subject),...Object.values(TT).flat().map(x=>x.s)].filter(Boolean))];
+return`${hd(ED.n?"Edit notice":"Post a notice")}<div class="card rs">${["Class cancelled: ","Assignment due: ","Exam notice: ","Holiday: "].map(t=>`<button class="bt sm" onclick="tpl('${t}')">${t.replace(": ","")}</button>`).join("")}<textarea id=nt rows=3 placeholder="Write the news">${esc(en.text||"")}</textarea><input id=nl placeholder="Link (optional)" value="${esc(en.link||"")}"><p class=m style="margin-top:6px">Attach a file (optional, under 650 KB). PDFs and images open inside the app.</p><input id=nf type=file><button class="bt p" style="width:100%;margin:8px 0 0" onclick="postN()">${ED.n?"Update notice":"Post notice"}</button>${ED.n?`<button class=bt style="width:100%;margin:8px 0 0" onclick="ED.n=null;renderA()">Cancel edit</button>`:""}${D.NT.map(x=>`<div class=r><span class=m>${esc((x.text||x.link||x.fileName||"").slice(0,44))}</span><span><button class="bt sm" onclick="ED.n='${x.id}';renderA();scrollTo(0,0)">Edit</button><button class="bt sm" onclick="delX('notices','${x.id}')">Delete</button></span></div>`).join("")}</div>
+${hd(ED.s?"Edit syllabus":"Syllabus")}<div class="card rs"><input id=sb list=sbl placeholder="Subject" value="${esc(es.subject||"")}"><datalist id=sbl>${subs.map(x=>`<option value="${esc(x)}">`).join("")}</datalist><textarea id=sx rows=4 placeholder="Syllabus text">${esc(es.text||"")}</textarea><input id=sl2 placeholder="Link (optional)" value="${esc(es.link||"")}"><p class=m style="margin-top:6px">Attach a file (optional, under 650 KB). PDFs and images open inside the app.</p><input id=sf type=file><button class="bt p" style="width:100%;margin:8px 0 0" onclick="saveS()">${ED.s?"Update syllabus":"Save syllabus"}</button>${ED.s?`<button class=bt style="width:100%;margin:8px 0 0" onclick="ED.s=null;renderA()">Cancel edit</button>`:""}${D.SY.map(x=>`<div class=r><span class=m>${esc(x.subject)}</span><span><button class="bt sm" onclick="ED.s='${x.id}';renderA();scrollTo(0,0)">Edit</button><button class="bt sm" onclick="delX('syllabus','${x.id}')">Delete</button></span></div>`).join("")}</div>
+${hd("Send a note")}<div class="card rs"><p class=m style="margin-bottom:6px">A student sees their latest note on the home screen. A new note replaces the old one.</p><select id=mto><option value=all>Everyone</option>${D.R.filter(r=>r.uid).map(r=>`<option value="${r.uid}">${esc(r.name)}</option>`).join("")}</select><textarea id=mt rows=3 placeholder="Write a joke or a message"></textarea><button class="bt p" style="width:100%;margin:6px 0 0" onclick="sendMsg()">Send</button><button class=bt style="width:100%;margin:8px 0 0" onclick="clrAll()">Clear the note for everyone</button></div>`},
+se(){const C=CFD,sw=[["Violet","#8b5cf6"],["Indigo","#6366f1"],["Teal","#14b8a6"],["Rose","#f43f5e"],["Gold","#f59e0b"]],NM={notes:"Alerts and notes",ring:"Attendance ring",today:"Today's classes",joke:"Joke corner"};
+return`${hd("Text")}<div class="card rs"><p class=m>App name</p><input value="${esc(C.name)}" oninput="CFD.name=this.value"><p class=m>Tagline on the login page</p><input value="${esc(C.tag)}" oninput="CFD.tag=this.value"><p class=m>Message on every student's home page (optional)</p><textarea rows=2 oninput="CFD.home=this.value">${esc(C.home)}</textarea></div>
+${hd("Colour")}<div class="card rs">${sw.map(([n,c])=>`<button class="bt sm" style="color:${c};${C.accent==c?"outline:2px solid "+c:""}" onclick="CFD.accent='${c}';document.documentElement.style.setProperty('--ac','${c}');renderA()">${n}</button>`).join("")}</div>
+${hd("Show or hide")}<div class="card rs">${[["showC","Rotating C in the background"],["showJoke","Joke corner on the home page"],["showWelcome","Welcome animation"]].map(([k,l])=>`<label class=r style="cursor:pointer"><span>${l}</span><input type=checkbox style="width:22px;height:22px;margin:0" ${C[k]?"checked":""} onchange="CFD.${k}=this.checked"></label>`).join("")}</div>
+${hd("Arrange the student home page")}<div class="card rs">${C.order.map((k,i)=>`<div class=r><span>${NM[k]}</span><span><button class="bt sm" onclick="mv(${i},-1)">Up</button><button class="bt sm" onclick="mv(${i},1)">Down</button></span></div>`).join("")}</div>
+${hd("Contact on the login page")}<div class="card rs"><p class=m>Students who are locked out will see who runs the app. Leave a box empty to hide it. Anyone who opens the app link can see this.</p><input placeholder="Your name (optional)" value="${esc(C.cname||"")}" oninput="CFD.cname=this.value"><input placeholder="WhatsApp number (optional)" inputmode=numeric value="${esc(C.cwa||"")}" oninput="CFD.cwa=this.value"><input placeholder="Telegram username (optional)" value="${esc(C.ctg||"")}" oninput="CFD.ctg=this.value"></div>
+<button class="bt p" style="width:100%;margin:0" onclick="saveCfg()">Save settings</button>
+${hd("Maintenance")}<div class="card rs"><p class=m>Use these only if something looks wrong, or once after updating the app.</p><button class=bt onclick="rbc()">Refresh the class calendar</button><button class=bt onclick="mig()">Update old attendance records</button></div>
+<button class=bt style="width:100%;margin:10px 0 0" onclick="out()">Log out</button>`},
+ea(){const s=D.CAL.find(x=>x.id==EA);if(!s){tab="cl";return AD.cl()}const R=D.R.filter(r=>r.uid),n=R.filter(r=>D.EM.has(EA+"_"+r.id)).length;
+return`<button class="bt sm" onclick="go('cl')">Back</button><div class=h1 style="margin-top:12px">${esc(s.subject)}</div><p class=m style="margin-bottom:10px">${fmt(s.t)} · ${n} of ${R.length} present</p><button class=bt onclick="allP(true)">Mark all present</button><button class=bt onclick="allP(false)">Clear all</button><div class="card rs" style="margin-top:10px">${R.map(r=>{const on=D.EM.has(EA+"_"+r.id);return`<div class=r><span>${esc(r.name)}</span><button class="bt sm ${on?"pr":"ab"}" onclick="tog('${EA}','${r.id}','${r.uid}')">${on?"Present":"Absent"}</button></div>`}).join("")||"<p class=m>No students have joined yet.</p>"}</div>`}};
+function renderA(){A.innerHTML=`<div class=pg>${AD[tab]()}</div>${nav(AT,tab=="ea"?"cl":tab)}`}window.renderA=renderA;
+window.sq=v=>{Q=v;$("sl").innerHTML=slist()};
+window.tpl=t=>{$("nt").value=t;$("nt").focus()};
+window.mv=(i,d)=>{const j=i+d,o=CFD.order;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];renderA()};
+window.saveCfg=wrap(async()=>{const o={...CFD,name:(CFD.name||"").trim()||CD.name};await setDoc(doc(db,"config","app"),o);CF={...CD,...o};applyCfg();toast("Settings saved")});
+const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function upFile(id){const f=$(id).files[0];if(!f)return null;let p;
+if(f.type.startsWith("image/")){const u=await rd(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);p={name:f.name.replace(/\.\w+$/,"")+".jpg",type:"image/jpeg",data:c.toDataURL("image/jpeg",.72)}}
+else p={name:f.name,type:f.type||"application/octet-stream",data:await rd(f)};
+if(p.data.length>900000)throw new Error("That file is too big. Keep files under 650 KB, or paste a link instead.");
+const r=doc(collection(db,"files"));await setDoc(r,{...p,at:serverTimestamp()});return{fileId:r.id,fileName:p.name}}
+window.postN=wrap(async()=>{const t=val("nt").trim(),l=fixUrl(val("nl"));if(!t&&!l&&!$("nf").files[0])return toast("Write something first.");
+const f=await upFile("nf"),o={text:t,link:l,...(f||{}),at:serverTimestamp()},id=ED.n;
+if(id){const old=D.NT.find(x=>x.id==id);if(!f&&old?.fileId){o.fileId=old.fileId;o.fileName=old.fileName}await setDoc(doc(db,"notices",id),o)}else await setDoc(doc(collection(db,"notices")),o);
+ED.n=null;await done("Notice saved",["nt"])});
+window.saveS=wrap(async()=>{const s=val("sb").trim(),t=val("sx").trim(),l=fixUrl(val("sl2"));if(!s||!(t||l||$("sf").files[0]))return toast("Fill in the subject and something to show.");
+const f=await upFile("sf"),o={subject:s,text:t,link:l,...(f||{}),at:serverTimestamp()},id=ED.s||norm(s)||"x",old=D.SY.find(x=>x.id==id);
+if(!f&&old?.fileId){o.fileId=old.fileId;o.fileName=old.fileName}await setDoc(doc(db,"syllabus",id),o);ED.s=null;await done("Syllabus saved",["sy"])});
+window.delX=wrap(async(c,id)=>{if(!confirm("Delete this?"))return;const x=[...D.NT,...D.SY].find(y=>y.id==id);await deleteDoc(doc(db,c,id));if(x?.fileId)await deleteDoc(doc(db,"files",x.fileId)).catch(()=>{});await done("Deleted",[c=="notices"?"nt":"sy"])});
+window.fbd=wrap(async id=>{await deleteDoc(doc(db,"feedback",id));D.FB=(D.FB||[]).filter(x=>x.id!=id);renderA();toast("Marked done")});
+window.sendMsg=wrap(async()=>{const t=val("mt").trim(),to=val("mto");if(!t)return toast("Write a message first.");await setDoc(doc(db,"msgs",to=="all"?"all":"n_"+to),{toUid:to,text:t,at:serverTimestamp()});$("mt").value="";toast("Note sent")});
+window.clrAll=wrap(async()=>{await deleteDoc(doc(db,"msgs","all"));toast("Cleared")});
+window.remind=wrap(async()=>{const now=Date.now(),ids=D.CAL.filter(x=>x.t<=now&&now-x.t<WIN).map(x=>x.id);if(!ids.length)return toast("No recent classes to check.");
+const got=new Set(),X=[];for(let i=0;i<ids.length;i+=30)X.push(getDocs(query(collection(db,"marks"),where("sid","in",ids.slice(i,i+30)))).then(q=>q.docs.forEach(d=>got.add(d.id))));await Promise.all(X);
+const b=writeBatch(db);let n=0;D.R.forEach(r=>{if(!r.uid)return;const c=ids.filter(id=>!got.has(id+"_"+r.id)).length;if(c){b.set(doc(db,"msgs","r_"+r.uid),{toUid:r.uid,text:"Reminder: you have "+c+" unmarked class"+(c>1?"es":"")+" from the last 5 days. Open Subjects to fix it.",at:serverTimestamp()});n++}});
+if(n)await b.commit();toast(n?"Reminder sent to "+n+" students":"Everyone is up to date")});
+window.low=wrap(async()=>{await loadPC(true);renderA();const b=writeBatch(db);let n=0;rep().forEach(r=>{if(r.uid&&r.n&&r.p<75){b.set(doc(db,"msgs","r_"+r.uid),{toUid:r.uid,text:"Your attendance is "+r.p+"%. Attend the next "+(3*r.n-4*r.a)+" classes in a row to get back above 75%.",at:serverTimestamp()});n++}});
+if(n)await b.commit();toast(n?"Alert sent to "+n+" students":"Nobody is below 75%")});
+window.cc=wrap(async()=>{const t=D.R.filter(r=>!r.uid).map(r=>r.roll+" - "+r.name+" - "+r.code).join("\n");if(!t)return toast("Everyone has joined.");await navigator.clipboard.writeText(t);toast("Join codes copied")});
+window.csv=wrap(async()=>{await loadPC(true);const t="Roll,Name,Attended,Total,Percent\n"+rep().map(r=>[r.roll,r.name,r.a,r.n,r.p].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="attendance.csv";a.click()});
+window.wa=id=>{const r=D.R.find(x=>x.id==id),u=location.origin+location.pathname.replace(/[^/]*$/,"");open("https://wa.me/?text="+encodeURIComponent("Hi "+r.name+", your "+CF.name+" attendance code is "+r.code+". Open "+u+", tap First time, and enter your roll number ("+r.roll+") with this code. Please keep it private."),"_blank")};
+window.slips=()=>{const L=D.R.filter(r=>!r.uid);if(!L.length)return toast("Everyone has already joined.");const u=location.origin+location.pathname.replace(/[^/]*$/,"");let s=$("slp");if(!s){s=document.createElement("div");s.id="slp";document.body.append(s)}
+s.innerHTML=`<div class=bar><button onclick="window.print()">Print or save as PDF</button><button style="background:#444" onclick="document.getElementById('slp').className=''">Close</button></div><div class=gr>${L.map(r=>`<div class=sl><b>${esc(CF.name)} attendance</b><br>${esc(r.name)} · ${esc(r.roll)}<div class=cd>${esc(r.code)}</div>Open: ${esc(u)}<br>Tap First time, enter your roll number and this code, then choose a password.<br><i>Keep this private. Do not share it.</i></div>`).join("")}</div>`;s.className="on"};
+window.addSt=wrap(async()=>{const have=new Set(D.R.map(r=>r.id)),b=writeBatch(db);let n=0,sk=0;
+for(const l of val("ta").split(/\r?\n/)){if(!l.trim())continue;const p=l.split(/[,\t]/),r=norm(p[0]||""),nm=p.slice(1).join(" ").trim()||p[0].trim();if(!r||have.has(r)){sk++;continue}have.add(r);b.set(doc(db,"students",r),{roll:p[0].trim(),name:nm,code:gen(),uid:null});n++}
+if(n)await b.commit();await done(n+" student"+(n==1?"":"s")+" added"+(sk?", "+sk+" skipped":""),["st"])});
+window.delSt=wrap(async id=>{if(!confirm("Remove this student from the roster? Their login stays in Firebase Authentication until you delete it there."))return;await deleteDoc(doc(db,"students",id));await done("Student removed",["st"])});
+window.newCode=wrap(async id=>{if(!confirm("Make a new code for this student? Delete their old login in Firebase Authentication first."))return;await updateDoc(doc(db,"students",id),{code:gen(),uid:null});await done("New code made",["st"])});
+window.canc=wrap(async id=>{const x=D.CAL.find(y=>y.id==id);if(!confirm("Cancel "+x.subject+" on "+fmt(x.t)+" and tell students?"))return;const b=writeBatch(db);b.delete(doc(db,"sessions",id));b.set(doc(collection(db,"notices")),{text:"Class cancelled: "+x.subject+", "+fmt(x.t)+".",link:"",at:serverTimestamp()});await b.commit();await rebuildCal();await done("Cancelled and students notified",["cal","nt"])});
+window.cancelDay=wrap(async()=>{const d=val("cx");if(!d)return toast("Pick a date.");const a=new Date(d+"T00:00"),e=new Date(a);e.setDate(e.getDate()+1);
+const q=await getDocs(query(collection(db,"sessions"),where("startAt",">=",Timestamp.fromDate(a)),where("startAt","<",Timestamp.fromDate(e))));
+if(!q.size)return toast("No classes on that date.");if(!confirm("Cancel "+q.size+" classes on "+a.toLocaleDateString()+" and tell students?"))return;
+const b=writeBatch(db);q.docs.forEach(x=>b.delete(x.ref));b.set(doc(collection(db,"notices")),{text:"No classes on "+a.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})+".",link:"",at:serverTimestamp()});await b.commit();await rebuildCal();await done("Day cancelled and students notified",["cal","nt"])});
+window.delSes=wrap(async id=>{if(!confirm("Delete this class and its attendance records?"))return;const m=await getDocs(query(collection(db,"marks"),where("sid","==",id))),b=writeBatch(db);m.docs.forEach(d=>b.delete(d.ref));b.delete(doc(db,"sessions",id));await b.commit();await rebuildCal();PCt=0;await done("Class deleted",["cal"])});
+window.rbc=wrap(async()=>{const n=await rebuildCal();await done("Calendar refreshed ("+n+" classes)",["cal"])});
+window.mig=wrap(async()=>{const cal=Object.fromEntries(D.CAL.map(x=>[x.id,x.subject])),q=await getDocs(collection(db,"marks")),L=q.docs.filter(d=>!d.data().subject&&cal[d.data().sid]);let n=0;
+for(let i=0;i<L.length;i+=400){const b=writeBatch(db);L.slice(i,i+400).forEach(d=>b.update(d.ref,{subject:cal[d.data().sid]}));await b.commit();n+=Math.min(400,L.length-i)}PCt=0;toast(n+" records updated")});
+window.edit=wrap(async id=>{const q=await getDocs(query(collection(db,"marks"),where("sid","==",id)));D.EM=new Set(q.docs.map(d=>d.id));EA=id;tab="ea";renderA();scrollTo(0,0)});
+window.tog=wrap(async(sid,r,uid)=>{const k=sid+"_"+r,ref=doc(db,"marks",k),x=D.CAL.find(y=>y.id==sid);if(D.EM.has(k)){await deleteDoc(ref);D.EM.delete(k)}else{await setDoc(ref,{roll:r,uid,sid,subject:x.subject,at:serverTimestamp()});D.EM.add(k)}PCt=0;renderA()});
+window.allP=wrap(async on=>{const x=D.CAL.find(y=>y.id==EA),b=writeBatch(db);D.R.filter(r=>r.uid).forEach(r=>{const k=EA+"_"+r.id;if(on&&!D.EM.has(k)){b.set(doc(db,"marks",k),{roll:r.id,uid:r.uid,sid:EA,subject:x.subject,at:serverTimestamp()});D.EM.add(k)}if(!on&&D.EM.has(k)){b.delete(doc(db,"marks",k));D.EM.delete(k)}});await b.commit();PCt=0;renderA();toast(on?"Everyone marked present":"Cleared")});
+</script></body></html>
