@@ -297,3 +297,42 @@ A.querySelectorAll("p.m").forEach(p=>{if(p.textContent.startsWith("Attach a file
 new MutationObserver(inject).observe(A,{childList:true});inject();
 getDoc(doc(db,"config","app")).then(d=>{if(d.exists()){CC.cname=String(d.data().cname||"").trim();CC.cwa=String(d.data().cwa||"")}}).catch(()=>{}).finally(()=>{const h=$("hp");if(h)h.remove();inject()});
 </script>
+<script type="module">
+import{getApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,getDocs,collection}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const ap=getApp(),db=getFirestore(ap),auth=getAuth(ap),$=i=>document.getElementById(i),A=$("app");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sy=document.createElement("style");
+sy.textContent=".tab i{position:relative}.bdg{position:absolute;top:-3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f43f5e;color:#fff;font:700 11px/18px system-ui;text-align:center;text-decoration:none;box-shadow:0 0 0 2px #141826;animation:pop .35s both}@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}#slp{position:fixed;inset:0;z-index:80;display:none;overflow:auto;background:#fff;color:#111;padding:16px}#slp.on{display:block}#slp .bar{display:flex;gap:8px;margin-bottom:12px}#slp .bar button{padding:10px 16px;border:0;border-radius:12px;background:#6d28d9;color:#fff;font:600 15px system-ui}#slp .gr{display:grid;grid-template-columns:1fr 1fr}#slp .sl{border:1px dashed #888;padding:14px;height:62mm;overflow:hidden;font:14px/1.45 system-ui;break-inside:avoid}#slp .sl b{font-size:17px}#slp .cd{font:700 22px/1.3 ui-monospace,monospace;letter-spacing:.12em;margin:6px 0}@media print{body>*:not(#slp){display:none!important}#slp{position:static;padding:0}#slp .bar{display:none}}";
+document.head.append(sy);
+let NB=null,TG="",hid=0,busy=false;
+
+/* Red number on the Notices tab */
+const key=()=>"nseen_"+(auth.currentUser?auth.currentUser.uid:"x");
+const seen=()=>{try{return +localStorage.getItem(key())||0}catch(e){return 0}};
+async function loadNB(){const u=auth.currentUser;if(!u||busy)return;busy=true;try{const q=await getDocs(collection(db,"notices"));NB={uid:u.uid,times:q.docs.map(d=>d.data().at?.toMillis?.()||0).filter(Boolean)}}catch(e){}busy=false;paint()}
+function paint(){const tb=[...A.querySelectorAll(".tab")].find(b=>b.textContent.trim()=="Notices"),u=auth.currentUser;if(!tb||!u)return;
+if(NB&&NB.uid!=u.uid)NB=null;if(!NB){loadNB();return}
+const i=tb.querySelector("i");let b=i.querySelector(".bdg");
+if([...A.querySelectorAll(".h1")].some(e=>e.textContent=="Notices")&&NB.times.length){try{localStorage.setItem(key(),Math.max(...NB.times))}catch(e){}}
+const s=seen()||Date.now()-7*864e5,n=NB.times.filter(t=>t>s).length;
+if(!n){if(b)b.remove();return}if(!b){b=document.createElement("s");b.className="bdg";i.append(b)}b.textContent=n>9?"9+":n}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>600000&&[...A.querySelectorAll(".tab")].some(b=>b.textContent.trim()=="Notices"))location.reload()});
+
+/* Telegram contact */
+getDoc(doc(db,"config","app")).then(d=>{if(d.exists())TG=String(d.data().ctg||"").replace(/^@/,"").replace(/[^A-Za-z0-9_]/g,"")}).catch(()=>{}).finally(()=>{const h=$("hptg");if(h)h.remove();tgInject()});
+function tgInject(){const hp=$("hp");
+if(hp&&TG&&!$("hptg")){const a=document.createElement("a");a.id="hptg";a.className="bt";a.style.cssText="display:block;margin:8px 0 0";a.target="_blank";a.rel="noopener";a.href="https://t.me/"+TG;a.textContent="Message on Telegram";hp.append(a)}
+const c=$("cs0");if(c&&!$("cs1")){const p=[...c.querySelectorAll("p.m")].pop(),i=document.createElement("input");i.id="cs1";i.placeholder="Telegram username (optional)";i.value=window.CFD.ctg||"";i.oninput=()=>{window.CFD.ctg=i.value};p.before(i)}}
+
+/* Printable code slips */
+window.slips=async()=>{try{const q=await getDocs(collection(db,"students")),L=q.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.uid).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+if(!L.length)return toast("Everyone has already joined.");
+const u=location.origin+location.pathname.replace(/[^/]*$/,"");let s=$("slp");if(!s){s=document.createElement("div");s.id="slp";document.body.append(s)}
+s.innerHTML=`<div class=bar><button onclick="window.print()">Print or save as PDF</button><button style="background:#444" onclick="document.getElementById('slp').className=''">Close</button></div><div class=gr>${L.map(r=>`<div class=sl><b>${esc(document.title)} attendance</b><br>${esc(r.name)} · ${esc(r.roll)}<div class=cd>${esc(r.code)}</div>Open: ${esc(u)}<br>Tap First time, enter your roll number and this code, then choose a password.<br><i>Keep this private. Do not share it.</i></div>`).join("")}</div>`;s.className="on"}catch(e){toast("Could not make the slips.")}};
+function slipBtn(){const h=[...A.querySelectorAll(".sh2")].find(e=>e.textContent=="Students");
+if(h&&!$("slc")&&A.textContent.includes("Add students")){const f=document.createElement("div");f.innerHTML='<div class=sh2>Code slips</div><div class="card rs" id=slc><p class=m>Make a printable sheet with one slip per student who has not joined yet. Hand the slips out in class, so you never need anyone\'s phone number.</p><button class="bt p" style="width:100%;margin:8px 0 0" onclick="slips()">Make code slips</button></div>';h.before(...Array.from(f.childNodes))}}
+const run=()=>{paint();tgInject();slipBtn()};
+new MutationObserver(run).observe(A,{childList:true});run();
+</script>
